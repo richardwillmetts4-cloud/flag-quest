@@ -26,7 +26,10 @@ const ZOOM_ITEMS = {
     ['Ocean_sunfish', 'Sunfish'], ['Beluga_whale', 'Beluga whale'], ['Narwhal', 'Narwhal'], ['Pufferfish', 'Pufferfish']
   ]
 };
-const ZCATS = [['all', 'Everything'], ['birds', 'Birds'], ['animals', 'Animals'], ['sea', 'Sea creatures']];
+const ZNAMES_PL = {"Robin": "Rudzik", "Blue tit": "Modraszka", "Puffin": "Maskonur", "Flamingo": "Flaming", "Peacock": "Paw", "Barn owl": "Płomykówka", "Kingfisher": "Zimorodek", "Emperor penguin": "Pingwin cesarski", "Toucan": "Tukan", "Bald eagle": "Bielik amerykański", "Swan": "Łabędź", "Mallard duck": "Kaczka krzyżówka", "Macaw": "Ara", "Ostrich": "Struś", "Hummingbird": "Koliber", "Snowy owl": "Sowa śnieżna", "Woodpecker": "Dzięcioł", "Magpie": "Sroka", "Golden eagle": "Orzeł przedni", "Cardinal": "Kardynał", "Swallow": "Jaskółka", "Starling": "Szpak", "Heron": "Czapla", "Pheasant": "Bażant", "Falcon": "Sokół", "Pigeon": "Gołąb", "Wren": "Strzyżyk", "Kookaburra": "Kukabura", "Shoebill": "Trzewikodziób", "Secretary bird": "Sekretarz", "Lion": "Lew", "Tiger": "Tygrys", "Zebra": "Zebra", "Giraffe": "Żyrafa", "Elephant": "Słoń", "Giant panda": "Panda wielka", "Koala": "Koala", "Fox": "Lis", "Hedgehog": "Jeż", "Polar bear": "Niedźwiedź polarny", "Cheetah": "Gepard", "Hippo": "Hipopotam", "Kangaroo": "Kangur", "Chimpanzee": "Szympans", "Gorilla": "Goryl", "Brown bear": "Niedźwiedź brunatny", "Wolf": "Wilk", "Red squirrel": "Wiewiórka", "Meerkat": "Surykatka", "Raccoon": "Szop pracz", "Snow leopard": "Pantera śnieżna", "Camel": "Wielbłąd", "Orangutan": "Orangutan", "Red panda": "Pandka ruda", "Leopard": "Lampart", "Jaguar": "Jaguar", "Rhino": "Nosorożec", "Moose": "Łoś", "Reindeer": "Renifer", "Badger": "Borsuk", "Sloth": "Leniwiec", "Anteater": "Mrówkojad", "Platypus": "Dziobak", "Lynx": "Ryś", "Lemur": "Lemur", "Dolphin": "Delfin", "Great white shark": "Żarłacz biały", "Clownfish": "Błazenek", "Sea turtle": "Żółw morski", "Octopus": "Ośmiornica", "Orca": "Orka", "Humpback whale": "Humbak", "Walrus": "Mors", "Seal": "Foka", "Sea otter": "Wydra morska", "Manta ray": "Manta", "Hammerhead shark": "Rekin młot", "Jellyfish": "Meduza", "Lobster": "Homar", "Sunfish": "Samogłów", "Beluga whale": "Bieługa", "Narwhal": "Narwal", "Pufferfish": "Rozdymka"};
+const zn = (o) => (isPl() ? ZNAMES_PL[o.n] || o.n : o.n);
+const ZCATS = [['all', 'Everything', 'Wszystko'], ['birds', 'Birds', 'Ptaki'], ['animals', 'Animals', 'Zwierzęta'], ['sea', 'Sea creatures', 'Zwierzęta morskie']];
+const zoomLevelText = (k) => (k === ZSTEPS.length - 1 ? L('Full picture', 'Całe zdjęcie') : L('Zoom ', 'Przybliżenie ') + (ZSTEPS.length - k) + L(' of ', ' z ') + ZSTEPS.length);
 const ZSTEPS = [7, 4.2, 2.6, 1.6, 1];
 const zstat = (id) => S.zoom.stats[id] || { c: 0, w: 0 };
 let zoomCredits = null;
@@ -40,13 +43,13 @@ function preload(src) { return new Promise((ok, bad) => { const im = new Image()
 SCREENS.zoom = function () {
   const known = Object.values(S.zoom.stats).filter((s) => s.c >= 1).length;
   const all = new Set(Object.values(ZOOM_ITEMS).flat().map((x) => x[0])).size;
-  app.innerHTML = `${topbar('Mystery Zoom', 'home', `<span class="chip">${known} / ${all}</span>`)}
-  <section class="card"><div class="small" style="font-weight:800">A tiny piece of a photo zooms out bit by bit.</div>
-  <div class="small muted" style="margin-top:4px">Guess early for more points! Guessing at the very first zoom makes you a Sharp Eyes detective.</div></section>
-  <div class="regions" role="group" aria-label="What to guess">${ZCATS.map(([id, label]) => `<button type="button" data-cat="${id}" aria-pressed="${S.zoom.cat === id}">${label}</button>`).join('')}</div>
+  app.innerHTML = `${topbar(L('Mystery Zoom', 'Tajemnicze zbliżenie'), 'home', `<span class="chip">${known} / ${all}</span>`)}
+  <section class="card"><div class="small" style="font-weight:800">${L('A tiny piece of a photo zooms out bit by bit.', 'Malutki kawałek zdjęcia powoli się oddala.')}</div>
+  <div class="small muted" style="margin-top:4px">${L('Guess early for more points! Guessing at the very first zoom makes you a Sharp Eyes detective.', 'Zgadnij wcześnie, a dostaniesz więcej punktów! Kto zgadnie przy pierwszym zbliżeniu, zostaje detektywem Sokole Oko.')}</div></section>
+  <div class="regions" role="group" aria-label="${L('What to guess', 'Co zgadujemy')}">${ZCATS.map(([id, en, pl]) => `<button type="button" data-cat="${id}" aria-pressed="${S.zoom.cat === id}">${L(en, pl)}</button>`).join('')}</div>
   <button type="button" class="tile big-tile" id="startZoom" style="border-color:#FF7A2F">
     <span class="art" style="background:#FFF0E0;height:120px">${ICON.zoom('#FF7A2F', 64)}</span>
-    <span class="name" style="font-size:20px">Start Mystery Zoom</span><span class="sub">10 mystery pictures · ${bestStars('zoom-play')}</span></button>
+    <span class="name" style="font-size:20px">${L('Start Mystery Zoom', 'Zacznij grę')}</span><span class="sub">${L('10 mystery pictures', '10 tajemniczych zdjęć')} · ${bestStars('zoom-play')}</span></button>
   ${navHtml('home')}`;
   bindNav(); bindBack('home');
   app.querySelectorAll('[data-cat]').forEach((b) => b.addEventListener('click', () => { S.zoom.cat = b.dataset.cat; save(); sfx.tap(); SCREENS.zoom(); }));
@@ -89,7 +92,7 @@ SCREENS.zoomplay = function (game) {
     nextLoad = null;
     if (!alive) return;
     if (!got) {
-      if (st.qn === 0) { app.innerHTML = `${topbar('Mystery Zoom', 'zoom')}<div class="card">The photos could not load. Please try again.</div>`; bindBack('zoom'); return; }
+      if (st.qn === 0) { app.innerHTML = `${topbar(L('Mystery Zoom', 'Tajemnicze zbliżenie'), 'zoom')}<div class="card">${L('The photos could not load. Please try again.', 'Nie udało się wczytać zdjęć. Spróbuj ponownie.')}</div>`; bindBack('zoom'); return; }
       return finish();
     }
     st.i = got.idx + 1;
@@ -99,24 +102,24 @@ SCREENS.zoomplay = function (game) {
     st.k = 0; st.tries = 0; st.done = false;
     render();
     nextLoad = load(st.i);
-    say('What is it? Look closely!');
+    say(L('What is it? Look closely!', 'Co to jest? Przyjrzyj się!'));
   }
   function finish() {
     logActivity('zoom', st.qn);
-    finishRound({ subject: 'zoom', id: 'zoom-' + (daily ? 'daily' : 'play'), title: 'Mystery Zoom', score: st.score, total: st.qn, points: st.points, daily,
-      line: `You spotted ${st.score} out of ${st.qn}!`, again: ['zoomplay', game], back: daily ? ['home'] : ['zoom'] });
+    finishRound({ subject: 'zoom', id: 'zoom-' + (daily ? 'daily' : 'play'), title: L('Mystery Zoom', 'Tajemnicze zbliżenie'), score: st.score, total: st.qn, points: st.points, daily,
+      line: L(`You spotted ${st.score} out of ${st.qn}!`, `Rozpoznano ${st.score} z ${st.qn}!`), again: ['zoomplay', game], back: daily ? ['home'] : ['zoom'] });
   }
   function render(fb = '') {
     const q = st.q; const z = ZSTEPS[st.k];
     app.innerHTML = `${quitBar((st.qn / N) * 100, `<span class="chip">${ICON.star(18)}${st.score}</span>`)}
-    <h1 class="prompt">What is it?</h1>
-    <div class="zoombox"><img src="${esc(q.photo.src)}" alt="Mystery photo, zoomed in" style="transform-origin:${q.fx}% ${q.fy}%;transform:scale(${z})">
-      <span class="count">${st.qn + 1} of ${N}</span>
-      <span class="zoom-level">${st.k === ZSTEPS.length - 1 ? 'Full picture' : 'Zoom ' + (ZSTEPS.length - st.k) + ' of ' + ZSTEPS.length}</span></div>
-    <button type="button" class="btn white wide" id="zoomOut" ${st.k >= ZSTEPS.length - 1 || st.done ? 'disabled' : ''} style="border:3px solid var(--line)">${ICON.magnifier('#2F6BFF', 22)} Zoom out a bit</button>
-    <div class="answers">${q.opts.map((o, k) => `<div class="ans-row"><button type="button" class="ans" data-k="${k}">${esc(o.n)}</button><button type="button" class="say" data-say="${esc(o.n)}" aria-label="Hear ${esc(o.n)}">${ICON.speaker()}</button></div>`).join('')}</div>
+    <h1 class="prompt">${L('What is it?', 'Co to jest?')}</h1>
+    <div class="zoombox"><img src="${esc(q.photo.src)}" alt="${L('Mystery photo, zoomed in', 'Tajemnicze zdjęcie, przybliżone')}" style="transform-origin:${q.fx}% ${q.fy}%;transform:scale(${z})">
+      <span class="count">${st.qn + 1} ${L('of', 'z')} ${N}</span>
+      <span class="zoom-level">${zoomLevelText(st.k)}</span></div>
+    <button type="button" class="btn white wide" id="zoomOut" ${st.k >= ZSTEPS.length - 1 || st.done ? 'disabled' : ''} style="border:3px solid var(--line)">${ICON.magnifier('#2F6BFF', 22)} ${L('Zoom out a bit', 'Oddal trochę')}</button>
+    <div class="answers">${q.opts.map((o, k) => `<div class="ans-row"><button type="button" class="ans" data-k="${k}">${esc(zn(o))}</button><button type="button" class="say" data-say="${esc(zn(o))}" aria-label="${L('Hear', 'Posłuchaj:')} ${esc(zn(o))}">${ICON.speaker()}</button></div>`).join('')}</div>
     <div id="fb">${fb}</div>
-    ${q.photo.page ? `<a class="credit" href="${esc(q.photo.page)}" target="_blank" rel="noopener">Photo: ${esc(q.photo.credit)}</a>` : `<span class="credit">Photo: ${esc(q.photo.credit)}</span>`}`;
+    ${q.photo.page ? `<a class="credit" href="${esc(q.photo.page)}" target="_blank" rel="noopener">${L('Photo', 'Zdjęcie')}: ${esc(q.photo.credit)}</a>` : `<span class="credit">${L('Photo', 'Zdjęcie')}: ${esc(q.photo.credit)}</span>`}`;
     app.querySelector('#quit').addEventListener('click', () => go(daily ? 'home' : 'zoom'));
     app.querySelector('#zoomOut').addEventListener('click', () => { if (st.k < ZSTEPS.length - 1) { st.k++; sfx.tap(); zoomTo(); } });
     app.querySelectorAll('[data-say]').forEach((b) => b.addEventListener('click', () => say(b.dataset.say)));
@@ -124,7 +127,7 @@ SCREENS.zoomplay = function (game) {
   }
   function zoomTo() {
     const img = app.querySelector('.zoombox img'); img.style.transform = `scale(${ZSTEPS[st.k]})`;
-    app.querySelector('.zoom-level').textContent = st.k === ZSTEPS.length - 1 ? 'Full picture' : 'Zoom ' + (ZSTEPS.length - st.k) + ' of ' + ZSTEPS.length;
+    app.querySelector('.zoom-level').textContent = zoomLevelText(st.k);
     const zb = app.querySelector('#zoomOut'); zb.disabled = st.k >= ZSTEPS.length - 1;
   }
   function answer(k, btn) {
@@ -140,12 +143,12 @@ SCREENS.zoomplay = function (game) {
         if (st.k === 0) S.zoom.sharp++;
       }
       save(); sfx.right();
-      const p = first ? (st.k === 0 ? 'Sharp eyes! ' + praise() : praise()) : 'You got it!';
+      const p = first ? (st.k === 0 ? L('Sharp eyes! ', 'Sokole oko! ') + praise() : praise()) : L('You got it!', 'Udało się!');
       st.k = ZSTEPS.length - 1; zoomTo();
-      say(`${p} It's a ${it.n}!`);
+      say(`${p} ${L(`It's a ${it.n}!`, `To ${zn(it)}!`)}`);
       btn.classList.add('right', 'pop');
       app.querySelectorAll('[data-k]').forEach((b) => { if (b !== btn && !b.classList.contains('wrong')) b.style.opacity = '.45'; });
-      app.querySelector('#fb').innerHTML = feedbackGood(p, `It's a ${esc(it.n)}!${first ? ' +10 XP' : ''}`);
+      app.querySelector('#fb').innerHTML = feedbackGood(p, `${L(`It's a ${esc(it.n)}!`, `To ${esc(zn(it))}!`)}${first ? ' +10 XP' : ''}`);
       bindNext(() => { st.qn++; next(); });
     } else {
       if (st.tries === 0) { S.zoom.stats[it.t].w++; save(); }
@@ -153,9 +156,9 @@ SCREENS.zoomplay = function (game) {
       const m = retry(); say(m);
       btn.classList.add('wrong', 'wob');
       if (st.k < ZSTEPS.length - 1) { st.k++; zoomTo(); }
-      app.querySelector('#fb').innerHTML = feedbackBad(m.split(/[.!]/)[0] + '!', 'Here is a bigger look. Have another go!');
+      app.querySelector('#fb').innerHTML = feedbackBad(m.split(/[.!]/)[0] + '!', L('Here is a bigger look. Have another go!', 'Tu jest większy widok. Spróbuj jeszcze raz!'));
     }
   }
-  app.innerHTML = `<div class="loading">Finding a mystery picture…</div>`;
+  app.innerHTML = `<div class="loading">${L('Finding a mystery picture…', 'Szukam tajemniczego zdjęcia…')}</div>`;
   next();
 };

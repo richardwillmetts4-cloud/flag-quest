@@ -7,7 +7,7 @@ const KEY = 'genius-v1';
 /* ---------- saved progress ---------- */
 function defaults() {
   return {
-    name: 'Oliver', photo: '', muted: false, xp: 0, stars: 0, badges: {}, days: [], best: {},
+    name: 'Oliver', lang: '', photo: '', muted: false, xp: 0, stars: 0, badges: {}, days: [], best: {},
     dailyDone: '',
     flags: { stats: {}, cnt: { twins: 0, fakes: 0, maps: 0, speedBest: 0, typed: 0, peek: 0, perfect: 0 }, region: 'all' },
     maths: { level: 3, total: 0, tables: {}, clockBest: 0 },
@@ -29,11 +29,11 @@ function load() {
   const d = defaults();
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) return deepMerge(d, JSON.parse(raw));
+    if (raw) { const o = JSON.parse(raw); const m = deepMerge(d, o); if (!('lang' in o)) m.lang = 'en'; return m; }
     const old = JSON.parse(localStorage.getItem('flagquest-v1') || 'null');
     if (old) {
       // Carry over progress from the first version (Flag Quest).
-      Object.assign(d, { name: old.name || 'Oliver', photo: old.photo || '', muted: !!old.muted, xp: old.xp || 0, stars: old.stars || 0, days: old.days || [], dailyDone: '' });
+      Object.assign(d, { name: old.name || 'Oliver', lang: 'en', photo: old.photo || '', muted: !!old.muted, xp: old.xp || 0, stars: old.stars || 0, days: old.days || [], dailyDone: '' });
       d.flags.stats = old.stats || {};
       deepMerge(d.flags.cnt, old.cnt || {});
       d.flags.region = old.region || 'all';
@@ -46,6 +46,17 @@ function load() {
 }
 const S = load();
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage full or blocked */ } }
+
+/* ---------- language ---------- */
+const isPl = () => S.lang === 'pl';
+const L = (en, pl) => (S.lang === 'pl' ? pl : en);
+const tr = L; /* same as L, for places where L is a local name */
+/* Polish plural forms: 1 minuta, 2-4 minuty, 5+ minut. */
+function plPlural(n, one, few, many) { const a = Math.abs(n), t = a % 10, h = a % 100; if (a === 1) return one; if (t >= 2 && t <= 4 && (h < 12 || h > 14)) return few; return many; }
+const minWord = (n) => L(n === 1 ? 'minute' : 'minutes', plPlural(n, 'minuta', 'minuty', 'minut'));
+const cname = (c) => (isPl() ? (c.namePl || c.name) : c.name);
+const appTitle = () => (isPl() ? (S.name ? `${S.name} Genius` : 'Genius') : 'Oliver Genius');
+function setDocLang() { document.documentElement.lang = isPl() ? 'pl' : 'en'; document.title = appTitle(); }
 
 /* ---------- helpers ---------- */
 const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
@@ -130,6 +141,7 @@ let voice = null;
 function pickVoice() {
   if (!('speechSynthesis' in window)) return;
   const vs = speechSynthesis.getVoices();
+  if (isPl()) { voice = vs.find((v) => /^pl/i.test(v.lang) && /zosia|ewa|paulina|female|google/i.test(v.name)) || vs.find((v) => /^pl/i.test(v.lang)) || null; return; }
   voice = vs.find((v) => /en-GB/i.test(v.lang) && /female|libby|sonia|serena|kate|martha|google uk english female/i.test(v.name))
     || vs.find((v) => /en-GB/i.test(v.lang)) || vs.find((v) => /^en/i.test(v.lang)) || null;
 }
@@ -141,18 +153,20 @@ function say(text, delay = 0, rate = 0.95) {
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       if (voice) u.voice = voice;
-      u.lang = voice ? voice.lang : 'en-GB';
+      u.lang = voice ? voice.lang : (isPl() ? 'pl-PL' : 'en-GB');
       u.rate = rate; u.pitch = 1.1;
       speechSynthesis.speak(u);
     } catch (e) { /* no speech */ }
   };
   delay ? setTimeout(go, delay) : go();
 }
+const PRAISE_PL = ['Brawo!', 'Brawo, NAME!', 'Świetnie!', 'Jesteś geniuszem!', 'Super!', 'Rewelacja!', 'Doskonale!', 'Ekstra, NAME!', 'Wow, ale jesteś mądry!', 'Niesamowite!', 'Mistrzowsko!', 'Na szóstkę!', 'Geniusz!', 'Fantastycznie, NAME!'];
+const RETRY_PL = ['Prawie! Spróbuj jeszcze raz.', 'Nie całkiem. Spróbuj jeszcze raz!', 'Dobra próba! Spróbuj jeszcze raz.', 'Tak blisko! Dasz radę.'];
 const PRAISE = ['Brilliant!', 'Well done, NAME!', 'Amazing!', "You're a genius!", 'Super star!', 'Fantastic!', 'Spot on!', 'Awesome job, NAME!', 'Wow, clever you!', 'Incredible!', 'Nailed it!', 'Top marks!', 'Genius!', 'Outstanding, NAME!'];
 const RETRY = ['Ooh, nearly! Have another go.', 'Not quite. Have another go!', 'Good try! Have another go.', "So close! You've got this."];
-const kidName = () => (S.name || 'Oliver');
-const praise = () => pick(PRAISE).replace('NAME', kidName());
-const retry = () => pick(RETRY);
+const kidName = () => (S.name || (isPl() ? 'Geniusz' : 'Oliver'));
+const praise = () => pick(isPl() ? PRAISE_PL : PRAISE).replace('NAME', kidName());
+const retry = () => pick(isPl() ? RETRY_PL : RETRY);
 
 /* ---------- confetti ---------- */
 let confettiRun = 0;
@@ -175,11 +189,12 @@ function confetti() {
 
 /* ---------- levels ---------- */
 const LEVELS = [0, 100, 250, 450, 700, 1000, 1400, 1900, 2500, 3200, 4000, 5000, 6200, 7600, 9200];
+const TITLES_PL = ['Nowicjusz', 'Myśliciel', 'Odkrywca', 'Mądrala', 'Bystrzak', 'Ekspert', 'Mistrz', 'Wielki Umysł', 'Bohater', 'Legenda', 'Czarodziej', 'Supermózg', 'Profesor', 'Arcymistrz', 'Geniusz'];
 const TITLES = ['Rookie', 'Thinker', 'Explorer', 'Brainbox', 'Whizz', 'Expert', 'Champion', 'Mastermind', 'Hero', 'Legend', 'Wizard', 'Superbrain', 'Professor', 'Grand Master', 'Genius'];
 function levelInfo(xp) {
   let i = 0; while (i < LEVELS.length - 1 && xp >= LEVELS[i + 1]) i++;
   const next = LEVELS[i + 1];
-  return { lvl: i + 1, title: TITLES[i], from: LEVELS[i], next, pct: next ? (xp - LEVELS[i]) / (next - LEVELS[i]) : 1 };
+  return { lvl: i + 1, title: (isPl() ? TITLES_PL : TITLES)[i], from: LEVELS[i], next, pct: next ? (xp - LEVELS[i]) / (next - LEVELS[i]) : 1 };
 }
 function streak() {
   const days = new Set(S.days); let n = 0; const d = new Date();
@@ -227,16 +242,16 @@ function avatarHtml(cls = 'avatar') {
 }
 function navHtml(cur) {
   const item = (id, label, icon) => `<button type="button" data-nav="${id}" ${cur === id ? 'aria-current="page"' : ''}>${icon(cur === id ? '#2F6BFF' : '#4A5878')}${label}</button>`;
-  return `<nav class="nav" aria-label="Main">${item('home', 'Home', ICON.home)}${item('wallet', 'Minutes', ICON.clockIcon)}${item('badges', 'Badges', ICON.medal)}${item('parent', 'Grown-ups', ICON.shield)}</nav>`;
+  return `<nav class="nav" aria-label="${L('Main', 'Menu')}">${item('home', L('Home', 'Start'), ICON.home)}${item('wallet', L('Minutes', 'Minuty'), ICON.clockIcon)}${item('badges', L('Badges', 'Odznaki'), ICON.medal)}${item('parent', L('Grown-ups', 'Dorośli'), ICON.shield)}</nav>`;
 }
 function bindNav() { app.querySelectorAll('[data-nav]').forEach((b) => b.addEventListener('click', () => { sfx.tap(); go(b.dataset.nav); })); }
 function topbar(title, backTo = 'home', extra = '') {
-  return `<div class="topbar"><button type="button" class="iconbtn" id="backBtn" aria-label="Back">${ICON.back}</button><h1 class="title grow">${title}</h1>${extra}</div>`;
+  return `<div class="topbar"><button type="button" class="iconbtn" id="backBtn" aria-label="${L('Back', 'Wstecz')}">${ICON.back}</button><h1 class="title grow">${title}</h1>${extra}</div>`;
 }
 function bindBack(backTo = 'home', arg) { const b = app.querySelector('#backBtn'); if (b) b.addEventListener('click', () => go(backTo, arg)); }
-function bestStars(id) { const b = S.best[id] || 0; return b ? `<span class="stars-mini">${'★'.repeat(b)}${'☆'.repeat(3 - b)}</span>` : 'Not played yet'; }
+function bestStars(id) { const b = S.best[id] || 0; return b ? `<span class="stars-mini">${'★'.repeat(b)}${'☆'.repeat(3 - b)}</span>` : L('Not played yet', 'Jeszcze nie grano'); }
 function feedbackGood(title, sub, withNext = true) {
-  return `<div class="feedback good pop">${ICON.star(42)}<div class="grow"><div class="t">${esc(title)}</div><div class="s">${sub}</div></div>${withNext ? '<button type="button" class="btn" id="nextBtn">Next</button>' : ''}</div>`;
+  return `<div class="feedback good pop">${ICON.star(42)}<div class="grow"><div class="t">${esc(title)}</div><div class="s">${sub}</div></div>${withNext ? `<button type="button" class="btn" id="nextBtn">${L('Next', 'Dalej')}</button>` : ''}</div>`;
 }
 function feedbackBad(title, sub) {
   return `<div class="feedback bad pop">${ICON.sad}<div><div class="t">${esc(title)}</div><div class="s muted">${sub}</div></div></div>`;
@@ -249,7 +264,7 @@ function bindNext(fn) {
 }
 function quitBar(pct, extra = '') {
   return `<div class="topbar">
-      <button type="button" class="iconbtn" id="quit" aria-label="Stop and go back">${ICON.close}</button>
+      <button type="button" class="iconbtn" id="quit" aria-label="${L('Stop and go back', 'Zakończ i wróć')}">${ICON.close}</button>
       <div class="bar yellow grow" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}"><span style="width:${pct}%"></span></div>
       ${extra}
     </div>`;
@@ -269,13 +284,13 @@ function finishRound(o) {
   const isDaily = o.daily && S.dailyDone !== today();
   if (isDaily) { S.dailyDone = today(); bonus += 3; }
   if (stars === 3 && !o.timed) bonus += 1;
-  const before = levelInfo(S.xp - xp).lvl, L = levelInfo(S.xp);
+  const before = levelInfo(S.xp - xp).lvl, lvi = levelInfo(S.xp);
   const earn = earnMinutes(o.points || 0, bonus, o.title);
   if (o.after) o.after(stars);
   save();
   const fresh = checkBadges();
   const nm = esc(kidName());
-  const head = stars === 3 ? `WOW, ${nm}!` : stars === 2 ? `Great job, ${nm}!` : `Well done, ${nm}!`;
+  const head = isPl() ? (stars === 3 ? `WOW, ${nm}!` : stars === 2 ? `Świetna robota, ${nm}!` : `Brawo, ${nm}!`) : (stars === 3 ? `WOW, ${nm}!` : stars === 2 ? `Great job, ${nm}!` : `Well done, ${nm}!`);
   app.innerHTML = `<div class="confetti-space"></div>
   <div class="result">
     ${avatarHtml('avatar big')}
@@ -285,31 +300,31 @@ function finishRound(o) {
   </div>
   <div class="stats3">
     <div class="stat"><b>+${xp}</b><span class="small muted">XP</span></div>
-    <div class="stat"><b style="color:#1E8A50">+${earn.mins}</b><span class="small muted">${earn.mins === 1 ? 'minute' : 'minutes'}</span></div>
-    <div class="stat"><b style="color:#E05A00">${streak()}</b><span class="small muted">day streak</span></div>
+    <div class="stat"><b style="color:#1E8A50">+${earn.mins}</b><span class="small muted">${minWord(earn.mins)}</span></div>
+    <div class="stat"><b style="color:#E05A00">${streak()}</b><span class="small muted">${L('day streak', 'dni z rzędu')}</span></div>
   </div>
-  <div class="small muted" style="text-align:center">${earn.capped ? 'You reached today\'s minutes limit. Amazing work!' : `${earn.toNext} more right ${earn.toNext === 1 ? 'answer' : 'answers'} for your next minute.`}${isDaily ? ' Daily challenge bonus: +3 minutes!' : ''}</div>
+  <div class="small muted" style="text-align:center">${earn.capped ? L('You reached today\'s minutes limit. Amazing work!', 'Masz już dzisiejszy limit minut. Wspaniała praca!') : L(`${earn.toNext} more right ${earn.toNext === 1 ? 'answer' : 'answers'} for your next minute.`, `Jeszcze ${earn.toNext} ${plPlural(earn.toNext, 'dobra odpowiedź', 'dobre odpowiedzi', 'dobrych odpowiedzi')} do kolejnej minuty.`)}${isDaily ? L(' Daily challenge bonus: +3 minutes!', ' Bonus za wyzwanie dnia: +3 minuty!') : ''}</div>
   ${o.levelMsg ? `<div class="newbadge pop" style="background:#7B5CFF">${ICON.bolt(44)}<div><div class="caps" style="color:#FFE7A3">${o.levelMsg[0]}</div><div class="fred" style="font-size:21px;font-weight:600">${o.levelMsg[1]}</div></div></div>` : ''}
-  ${L.lvl > before ? `<div class="newbadge pop" style="background:#1E8A50"><span class="medal" style="background:#FFC83D">${ICON.star(44)}</span><div><div class="caps" style="color:#FFE7A3">Level up!</div><div class="fred" style="font-size:22px;font-weight:600">Level ${L.lvl}: ${L.title}</div></div></div>` : ''}
-  ${fresh.map((b) => `<div class="newbadge pop">${medal(b, true)}<div><div class="caps" style="color:#FFE7A3">New badge!</div><div class="fred" style="font-size:22px;font-weight:600">${b.name}</div><div class="small">${b.desc}</div></div></div>`).join('')}
+  ${lvi.lvl > before ? `<div class="newbadge pop" style="background:#1E8A50"><span class="medal" style="background:#FFC83D">${ICON.star(44)}</span><div><div class="caps" style="color:#FFE7A3">${tr('Level up!', 'Nowy poziom!')}</div><div class="fred" style="font-size:22px;font-weight:600">${tr('Level', 'Poziom')} ${lvi.lvl}: ${lvi.title}</div></div></div>` : ''}
+  ${fresh.map((b) => `<div class="newbadge pop">${medal(b, true)}<div><div class="caps" style="color:#FFE7A3">${tr('New badge!', 'Nowa odznaka!')}</div><div class="fred" style="font-size:22px;font-weight:600">${bName(b)}</div><div class="small">${bDesc(b)}</div></div></div>`).join('')}
   <div class="row" style="margin-top:auto;gap:12px">
-    <button type="button" class="btn white grow" id="homeBtn">Back</button>
-    <button type="button" class="btn grow" id="againBtn">Play again</button>
+    <button type="button" class="btn white grow" id="homeBtn">${tr('Back', 'Wróć')}</button>
+    <button type="button" class="btn grow" id="againBtn">${tr('Play again', 'Zagraj jeszcze raz')}</button>
   </div>`;
   app.querySelector('#homeBtn').addEventListener('click', () => go(o.back[0], o.back[1]));
   app.querySelector('#againBtn').addEventListener('click', () => go(o.again[0], o.again[1]));
   sfx.fanfare(); confetti();
   if (earn.mins > 0) setTimeout(sfx.coin, 900);
   let speech = head.replace(nm, kidName()) + ' ' + o.line.replace(/<[^>]+>/g, '');
-  if (earn.mins > 0) speech += ` You earned ${earn.mins} ${earn.mins === 1 ? 'minute' : 'minutes'}!`;
+  if (earn.mins > 0) speech += tr(` You earned ${earn.mins} ${minWord(earn.mins)}!`, ` Zdobywasz ${earn.mins} ${minWord(earn.mins)}!`);
   if (o.levelMsg) speech += ' ' + o.levelMsg[1] + '!';
-  if (L.lvl > before) speech += ' You reached level ' + L.lvl + '!';
-  if (fresh.length) speech += ' And you won a new badge: ' + fresh.map((b) => b.name).join(' and ') + '!';
+  if (lvi.lvl > before) speech += tr(' You reached level ' + lvi.lvl + '!', ' Masz poziom ' + lvi.lvl + '!');
+  if (fresh.length) speech += tr(' And you won a new badge: ', ' I nowa odznaka: ') + fresh.map(bName).join(tr(' and ', ' i ')) + '!';
   say(speech, 400);
 }
 
 /* ---------- number pad (maths, PIN) ---------- */
 function numpad(id = 'pad', withMinus = false) {
   const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', withMinus ? '−' : '', '0', 'del'];
-  return `<div class="numpad" id="${id}">${keys.map((k) => k === '' ? '<span></span>' : `<button type="button" data-key="${k}" ${k === 'del' ? 'aria-label="Delete"' : ''}>${k === 'del' ? ICON.backspace : k}</button>`).join('')}</div>`;
+  return `<div class="numpad" id="${id}">${keys.map((k) => k === '' ? '<span></span>' : `<button type="button" data-key="${k}" ${k === 'del' ? `aria-label="${L('Delete', 'Usuń')}"` : ''}>${k === 'del' ? ICON.backspace : k}</button>`).join('')}</div>`;
 }
