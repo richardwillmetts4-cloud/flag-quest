@@ -1,5 +1,5 @@
 /* Mystery Zoom: a tiny piece of a real photo zooms out bit by bit. Guess the bird or animal as early as you can.
-   Photos are the lead pictures of Wikipedia articles, loaded on the device when needed. */
+   Photos come from Wikimedia Commons and are stored in the app (zoom/), with credits in data/zoom-credits.json. */
 'use strict';
 
 const ZOOM_ITEMS = {
@@ -23,28 +23,17 @@ const ZOOM_ITEMS = {
     ['Common_bottlenose_dolphin', 'Dolphin'], ['Great_white_shark', 'Great white shark'], ['Ocellaris_clownfish', 'Clownfish'], ['Green_sea_turtle', 'Sea turtle'],
     ['Common_octopus', 'Octopus'], ['Orca', 'Orca'], ['Humpback_whale', 'Humpback whale'], ['Walrus', 'Walrus'], ['Harbor_seal', 'Seal'], ['Sea_otter', 'Sea otter'],
     ['Giant_oceanic_manta_ray', 'Manta ray'], ['Hammerhead_shark', 'Hammerhead shark'], ['Atlantic_puffin', 'Puffin'], ['Moon_jellyfish', 'Jellyfish'], ['Lobster', 'Lobster'],
-    ['Mandarinfish', 'Mandarin fish'], ['Ocean_sunfish', 'Sunfish'], ['Beluga_whale', 'Beluga whale'], ['Narwhal', 'Narwhal'], ['Pufferfish', 'Pufferfish']
+    ['Ocean_sunfish', 'Sunfish'], ['Beluga_whale', 'Beluga whale'], ['Narwhal', 'Narwhal'], ['Pufferfish', 'Pufferfish']
   ]
 };
 const ZCATS = [['all', 'Everything'], ['birds', 'Birds'], ['animals', 'Animals'], ['sea', 'Sea creatures']];
 const ZSTEPS = [7, 4.2, 2.6, 1.6, 1];
-const IMG_KEY = 'genius-img-v1';
-let imgCache = {};
-try { imgCache = JSON.parse(localStorage.getItem(IMG_KEY) || '{}'); } catch (e) { imgCache = {}; }
 const zstat = (id) => S.zoom.stats[id] || { c: 0, w: 0 };
-
+let zoomCredits = null;
 async function photoFor(title) {
-  if (imgCache[title]) return imgCache[title];
-  const res = await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(title));
-  if (!res.ok) throw new Error('no page');
-  const j = await res.json();
-  let src = (j.thumbnail && j.thumbnail.source) || (j.originalimage && j.originalimage.source);
-  if (!src || !/^https:\/\/upload\.wikimedia\.org\//.test(src)) throw new Error('no photo');
-  if (/\/\d+px-/.test(src)) src = src.replace(/\/\d+px-/, '/640px-');
-  const page = (j.content_urls && j.content_urls.desktop && j.content_urls.desktop.page) || ('https://en.wikipedia.org/wiki/' + encodeURIComponent(title));
-  imgCache[title] = { src, page };
-  try { localStorage.setItem(IMG_KEY, JSON.stringify(imgCache)); } catch (e) { /* ignore */ }
-  return imgCache[title];
+  if (!zoomCredits) { try { zoomCredits = await fetch('data/zoom-credits.json').then((r) => r.json()); } catch (e) { zoomCredits = {}; } }
+  const c = zoomCredits[title] || {};
+  return { src: 'zoom/' + encodeURIComponent(title) + '.jpg', page: c.url || '', credit: c.artist ? `${c.artist}${c.license ? ', ' + c.license : ''}` : 'Wikimedia Commons' };
 }
 function preload(src) { return new Promise((ok, bad) => { const im = new Image(); im.onload = () => ok(src); im.onerror = bad; im.src = src; }); }
 
@@ -83,7 +72,11 @@ SCREENS.zoomplay = function (game) {
 
   async function load(idx) {
     while (idx < order.length) {
-      try { const p = await photoFor(order[idx].t); await preload(p.src); return { item: order[idx], photo: p, idx }; }
+      try {
+        const p = await photoFor(order[idx].t);
+        await preload(p.src);
+        return { item: order[idx], photo: p, idx };
+      }
       catch (e) { idx++; st.fail++; }
     }
     return null;
@@ -96,7 +89,7 @@ SCREENS.zoomplay = function (game) {
     nextLoad = null;
     if (!alive) return;
     if (!got) {
-      if (st.qn === 0) { app.innerHTML = `${topbar('Mystery Zoom', 'zoom')}<div class="card">The photos could not load. Check the internet connection and try again.</div>`; bindBack('zoom'); return; }
+      if (st.qn === 0) { app.innerHTML = `${topbar('Mystery Zoom', 'zoom')}<div class="card">The photos could not load. Please try again.</div>`; bindBack('zoom'); return; }
       return finish();
     }
     st.i = got.idx + 1;
@@ -123,7 +116,7 @@ SCREENS.zoomplay = function (game) {
     <button type="button" class="btn white wide" id="zoomOut" ${st.k >= ZSTEPS.length - 1 || st.done ? 'disabled' : ''} style="border:3px solid var(--line)">${ICON.magnifier('#2F6BFF', 22)} Zoom out a bit</button>
     <div class="answers">${q.opts.map((o, k) => `<div class="ans-row"><button type="button" class="ans" data-k="${k}">${esc(o.n)}</button><button type="button" class="say" data-say="${esc(o.n)}" aria-label="Hear ${esc(o.n)}">${ICON.speaker()}</button></div>`).join('')}</div>
     <div id="fb">${fb}</div>
-    <a class="credit" href="${esc(q.photo.page)}" target="_blank" rel="noopener">Photo: Wikipedia</a>`;
+    ${q.photo.page ? `<a class="credit" href="${esc(q.photo.page)}" target="_blank" rel="noopener">Photo: ${esc(q.photo.credit)}</a>` : `<span class="credit">Photo: ${esc(q.photo.credit)}</span>`}`;
     app.querySelector('#quit').addEventListener('click', () => go(daily ? 'home' : 'zoom'));
     app.querySelector('#zoomOut').addEventListener('click', () => { if (st.k < ZSTEPS.length - 1) { st.k++; sfx.tap(); zoomTo(); } });
     app.querySelectorAll('[data-say]').forEach((b) => b.addEventListener('click', () => say(b.dataset.say)));

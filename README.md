@@ -16,5 +16,5 @@ Plain HTML, CSS and JavaScript with no build step. Progress, the PIN and the pla
 - Country shapes: [world-atlas](https://github.com/topojson/world-atlas) from Natural Earth (public domain)
 - Country names and regions: [world-countries](https://github.com/mledoze/countries) (ODbL)
 - Map drawing: [d3-geo](https://github.com/d3/d3-geo) and [topojson-client](https://github.com/topojson/topojson-client) (ISC)
-- Mystery Zoom photos: the lead image of each animal's Wikipedia article, loaded from Wikimedia Commons (each photo's licence is on its Commons page)
+- Mystery Zoom photos: Wikimedia Commons, resized. Each photographer and licence is listed in `data/zoom-credits.json` and shown under the photo in the game.
 - Spelling words: the statutory word lists in the English National Curriculum
