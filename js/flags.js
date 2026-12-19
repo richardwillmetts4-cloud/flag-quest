@@ -32,16 +32,68 @@ function fpool(needOutline = false) {
 }
 function fweight(c) { const s = fstat(c.code); if (mastered(c.code)) return 0.15; return Math.max(0.4, 1 + 2 * s.w - 0.4 * s.c + (s.c === 0 ? 1.2 : 0) + (c.easy ? 0 : 0.4)); }
 function distractors(target, n, r, needOutline = false) {
-  let cand = C.filter((c) => c.region === target.region && c.code !== target.code && (!needOutline || c.outline));
+  const ok = (c) => c.code !== target.code && !tooSimilar(c.code, target.code) && (!needOutline || c.outline);
+  let cand = C.filter((c) => c.region === target.region && ok(c));
   // Prefer neighbours in the same part of the world: harder and more useful.
   const sub = cand.filter((c) => c.sub === target.sub);
   let out = shuffle(sub, r).slice(0, Math.min(2, sub.length));
   out = out.concat(shuffle(cand.filter((c) => !out.includes(c)), r)).slice(0, n);
-  if (out.length < n) out = out.concat(shuffle(C.filter((c) => c.code !== target.code && !out.includes(c) && (!needOutline || c.outline)), r)).slice(0, n);
-  return out;
+  if (out.length < n) out = out.concat(shuffle(C.filter((c) => ok(c) && !out.includes(c)), r)).slice(0, n);
+  // Never two lookalike flags among the choices.
+  return out.filter((c, i) => !out.slice(0, i).some((d) => tooSimilar(c.code, d.code)));
 }
 
-const TWINS = [['td', 'ro'], ['id', 'mc'], ['id', 'pl'], ['au', 'nz'], ['ie', 'ci'], ['nl', 'lu'], ['no', 'is'], ['sn', 'ml'], ['si', 'sk'], ['si', 'ru'], ['co', 'ec'], ['co', 've'], ['hn', 'ni'], ['ni', 'sv'], ['qa', 'bh'], ['it', 'mx'], ['it', 'ie'], ['eg', 'sy'], ['iq', 'sy'], ['ae', 'kw'], ['us', 'lr'], ['gn', 'ml'], ['cm', 'sn'], ['ye', 'eg'], ['ro', 'ad'], ['fr', 'nl'], ['hu', 'it'], ['ru', 'rs'], ['dk', 'no'], ['tn', 'tr'], ['se', 'fi'], ['ee', 'bw'], ['jo', 'sd'], ['bo', 'gh'], ['lv', 'at'], ['dm', 'jm'], ['sg', 'id'], ['mx', 'ir']];
+/* Flags that look the same at this size: never shown together. */
+const IDENTICAL = [['td', 'ro'], ['id', 'mc']];
+const tooSimilar = (a, b) => IDENTICAL.some(([x, y]) => (a === x && b === y) || (a === y && b === x));
+const TWINS = [['id', 'pl'], ['mc', 'pl'], ['au', 'nz'], ['ie', 'ci'], ['nl', 'lu'], ['no', 'is'], ['sn', 'ml'], ['si', 'sk'], ['si', 'ru'], ['co', 'ec'], ['co', 've'], ['hn', 'ni'], ['ni', 'sv'], ['qa', 'bh'], ['it', 'mx'], ['it', 'ie'], ['eg', 'sy'], ['iq', 'sy'], ['ae', 'kw'], ['us', 'lr'], ['gn', 'ml'], ['cm', 'sn'], ['ye', 'eg'], ['ro', 'ad'], ['fr', 'nl'], ['hu', 'it'], ['ru', 'rs'], ['dk', 'no'], ['tn', 'tr'], ['se', 'fi'], ['ee', 'bw'], ['jo', 'sd'], ['bo', 'gh'], ['lv', 'at'], ['dm', 'jm'], ['sg', 'id'], ['mx', 'ir']];
+
+/* ---------- Spot the Fake: fakes are drawn on a canvas and kept only if they really look different ---------- */
+const FW = 160, FH = 120;
+function loadFlagImage(code) {
+  return fetch(flagSrc(code)).then((r) => r.text()).then((txt) => new Promise((ok, bad) => {
+    const svg = txt.replace('<svg ', `<svg width="${FW}" height="${FH}" preserveAspectRatio="none" `);
+    const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+    const im = new Image(); im.onload = () => { ok(im); setTimeout(() => URL.revokeObjectURL(url), 1000); }; im.onerror = bad; im.src = url;
+  }));
+}
+function hueRotate(d, deg) {
+  const a = deg * Math.PI / 180, cos = Math.cos(a), sin = Math.sin(a);
+  const m = [0.213 + cos * 0.787 - sin * 0.213, 0.715 - cos * 0.715 - sin * 0.715, 0.072 - cos * 0.072 + sin * 0.928,
+    0.213 - cos * 0.213 + sin * 0.143, 0.715 + cos * 0.285 + sin * 0.140, 0.072 - cos * 0.072 - sin * 0.283,
+    0.213 - cos * 0.213 - sin * 0.787, 0.715 - cos * 0.715 + sin * 0.715, 0.072 + cos * 0.928 + sin * 0.072];
+  for (let i = 0; i < d.length; i += 4) {
+    const r = d[i], g = d[i + 1], b = d[i + 2];
+    d[i] = m[0] * r + m[1] * g + m[2] * b; d[i + 1] = m[3] * r + m[4] * g + m[5] * b; d[i + 2] = m[6] * r + m[7] * g + m[8] * b;
+  }
+}
+function drawFake(im, kind) {
+  const c = document.createElement('canvas'); c.width = FW; c.height = FH; const x = c.getContext('2d');
+  x.save(); if (kind === 'mirrorH') { x.translate(FW, 0); x.scale(-1, 1); } if (kind === 'mirrorV') { x.translate(0, FH); x.scale(1, -1); }
+  x.drawImage(im, 0, 0, FW, FH); x.restore();
+  const img = x.getImageData(0, 0, FW, FH); const d = img.data;
+  if (kind.startsWith('hue')) hueRotate(d, +kind.slice(3));
+  if (kind === 'swapRB') for (let i = 0; i < d.length; i += 4) { const t = d[i]; d[i] = d[i + 2]; d[i + 2] = t; }
+  if (kind === 'swapRG') for (let i = 0; i < d.length; i += 4) { const t = d[i]; d[i] = d[i + 1]; d[i + 1] = t; }
+  x.putImageData(img, 0, 0);
+  return { c, d };
+}
+function pixelDiff(a, b) { let s = 0; for (let i = 0; i < a.length; i += 4) s += Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]); return s / (a.length / 4) / 765; }
+async function buildFakes(target, r) {
+  const real = { real: true, src: flagSrc(target.code) };
+  try {
+    const im = await loadFlagImage(target.code);
+    const base = drawFake(im, 'none');
+    const kept = [base.d]; const fakes = [];
+    for (const kind of shuffle(['hue120', 'hue240', 'swapRB', 'swapRG', 'mirrorH', 'mirrorV', 'hue60', 'hue180', 'hue300'], r)) {
+      const f = drawFake(im, kind);
+      if (kept.every((d) => pixelDiff(d, f.d) > 0.035)) { kept.push(f.d); fakes.push({ src: f.c.toDataURL('image/png') }); }
+      if (fakes.length === 3) break;
+    }
+    if (fakes.length) return shuffle([real].concat(fakes), r);
+  } catch (e) { /* canvas not available: fall back to colour filters, which always change a coloured flag */ }
+  return shuffle([real, { src: real.src, css: 'filter:hue-rotate(120deg) saturate(1.4)' }, { src: real.src, css: 'filter:hue-rotate(240deg) saturate(1.4)' }], r);
+}
 
 const FGAMES = {
   name: { title: 'Name the Country', n: 10, types: ['nameOutline'], intro: 'Which country is this? Look at the shape and the flag.', desc: 'Shape plus flag' },
@@ -65,11 +117,7 @@ function makeFlagQ(type, r, used) {
   if (p.length < 4) p = fpool(needOutline);
   const target = pickWeighted(p, fweight, r);
   used.add(target.code);
-  if (type === 'fake') {
-    const fakes = shuffle(['hue-rotate(110deg) saturate(1.3)', 'hue-rotate(220deg)', 'invert(1) hue-rotate(180deg)', 'hue-rotate(60deg) saturate(1.5)', 'hue-rotate(300deg)'], r).slice(0, 3);
-    const opts = [{ c: target, filter: '', real: true }, { c: target, filter: fakes[0] }, { c: target, filter: fakes[1], flip: r() < 0.5 }, { c: target, filter: '', flip: true }];
-    return { type, target, options: shuffle(opts, r) };
-  }
+  if (type === 'fake') return { type, target, options: [], r };
   if (type === 'typeIt') return { type, target, options: [] };
   return { type, target, options: shuffle([target].concat(distractors(target, 3, r, needOutline)), r) };
 }
@@ -116,10 +164,14 @@ SCREENS.flagplay = function (gameId) {
     if (!G.timed && st.i >= G.n) return finish();
     const type = G.types[st.i % G.types.length];
     st.q = makeFlagQ(type, r, used); st.tries = 0; st.done = false; st.wasMastered = mastered(st.q.target.code);
+    if (type === 'fake') {
+      const q = st.q;
+      buildFakes(q.target, q.r).then((opts) => { if (screen !== 'flagplay' || st.q !== q) return; q.options = opts; render(); say('Which is the real flag of ' + q.target.name + '?'); });
+      return;
+    }
     render();
     const t = st.q.target;
     if (type === 'flagMatch') say('Find the flag of ' + t.name);
-    else if (type === 'fake') say('Which is the real flag of ' + t.name + '?');
     else if (type === 'twins') say('Which one is ' + t.name + '?');
     if (type === 'peek') startPeek();
   };
@@ -181,7 +233,7 @@ SCREENS.flagplay = function (gameId) {
     }
     if (q.type === 'fake') {
       return `${nameBlock('Which is the REAL flag of')}
-      <div class="flaggrid">${q.options.map((o, k) => `<button type="button" class="flagopt" data-k="${k}" aria-label="Flag ${k + 1}"><img src="${flagSrc(o.c.code)}" alt="" style="${o.filter ? 'filter:' + o.filter + ';' : ''}${o.flip ? 'transform:scaleX(-1);' : ''}"></button>`).join('')}</div>`;
+      <div class="flaggrid ${q.options.length === 3 ? 'three' : ''}">${q.options.map((o, k) => `<button type="button" class="flagopt" data-k="${k}" aria-label="Flag ${k + 1}"><img src="${o.src}" alt="" style="${o.css || ''}"></button>`).join('')}</div>`;
     }
     if (q.type === 'twins') {
       return `${nameBlock('Which one is')}
