@@ -1,7 +1,7 @@
 {
-  "name": "Flag Quest",
-  "short_name": "Flag Quest",
-  "description": "A picture-based flag game with badges and challenges.",
+  "name": "Oliver Genius",
+  "short_name": "Genius",
+  "description": "Flags, maths, spelling and Mystery Zoom.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
