@@ -1,6 +1,6 @@
 /* Offline support: the app shell is cached on install, flags are cached as they are seen. */
-const CACHE = 'genius-v5';
-const SHELL = ['./', 'index.html', 'style.css', 'js/core.js', 'js/flags.js', 'js/maths.js', 'js/spelling.js', 'js/zoom.js', 'js/main.js', 'manifest.webmanifest', 'data/countries.json', 'data/world-110m.json',
+const CACHE = 'genius-v6';
+const SHELL = ['./', 'index.html', 'style.css', 'js/core.js', 'js/flags.js', 'js/maths.js', 'js/spelling.js', 'js/zoom.js', 'js/cars.js', 'js/stars.js', 'js/main.js', 'manifest.webmanifest', 'data/countries.json', 'data/world-110m.json',
   'vendor/d3-array.min.js', 'vendor/d3-geo.min.js', 'vendor/topojson-client.min.js', 'icons/icon-192.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => {

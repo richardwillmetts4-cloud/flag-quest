@@ -5,10 +5,12 @@ const SUBJECTS = {
   flags: { name: 'Flags', pl: 'Flagi', color: '#2F6BFF', soft: '#E6F0FF', screen: 'flags', daily: () => go('flagplay', 'daily') },
   maths: { name: 'Maths', pl: 'Matematyka', color: '#7B5CFF', soft: '#EEE8FF', screen: 'maths', daily: () => go('mathplay', { game: 'daily' }) },
   spell: { name: 'Spelling', pl: 'Pisownia', color: '#1E8A50', soft: '#DDF3E6', screen: 'spelling', daily: () => go('spellplay', 'daily') },
-  zoom: { name: 'Mystery Zoom', pl: 'Tajemnicze zbliżenie', color: '#E05A00', soft: '#FFF0E0', screen: 'zoom', daily: () => go('zoomplay', 'daily') }
+  zoom: { name: 'Mystery Zoom', pl: 'Tajemnicze zbliżenie', color: '#E05A00', soft: '#FFF0E0', screen: 'zoom', daily: () => go('zoomplay', 'daily') },
+  cars: { name: 'Cars', pl: 'Samochody', color: '#C8323A', soft: '#FFE9EA', screen: 'cars', daily: () => go('carplay', 'daily') },
+  stars: { name: 'Stars', pl: 'Gwiazdy', color: '#3B3F9E', soft: '#1C2150', screen: 'stars', daily: () => go('starplay', 'daily') }
 };
 const sname = (s) => L(s.name, s.pl);
-const dailySubject = () => ['flags', 'maths', 'spell', 'zoom'][Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5) % 4];
+const dailySubject = () => { const subs = ['flags', 'maths', 'spell', 'zoom', 'cars', 'stars'].filter((s) => s !== 'cars' || CARS_ON); return subs[Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5) % subs.length]; };
 
 /* ---------- home ---------- */
 SCREENS.home = function () {
@@ -43,6 +45,8 @@ SCREENS.home = function () {
     ${card('maths', '<span class="fred" style="font-size:30px;font-weight:700;color:#5B3FD9">7×8</span>', `${L('Level', 'Poziom')} ${S.maths.level}: ${mlName(S.maths.level)}`)}
     ${card('spell', `<span class="fred" style="font-size:28px;font-weight:700;color:#1E6B40">a b c</span>`, `${L('Level', 'Poziom')} ${S.spell.level}: ${spellLv()[S.spell.level].name}`)}
     ${card('zoom', ICON.zoom('#E05A00', 46), (() => { const t = Object.values(S.zoom.stats).filter((s) => s.c >= 1).length; return L(`${t} spotted`, `Rozpoznane: ${t}`); })())}
+    ${CARS_ON ? card('cars', ICON_CAR('#C8323A', 58), `${L('Level', 'Poziom')} ${S.cars.level}: ${carLvName(S.cars.level)}`) : ''}
+    ${card('stars', `${ICON_STAR('#FFC83D', 34)}${ICON_STAR('#fff', 20)}${ICON_STAR('#9FB4FF', 26)}`, `${L('Level', 'Poziom')} ${S.sky.level}: ${skyLvName(S.sky.level)}`)}
   </section>
   ${navHtml('home')}`;
   bindNav();
@@ -166,12 +170,12 @@ SCREENS.parent = function () {
   const days = []; const d = new Date();
   for (let k = 0; k < 7; k++) { days.push(dayKey(d)); d.setDate(d.getDate() - 1); }
   const spentOn = (k) => S.wallet.log.filter((l) => l.type === 'spend' && dayKey(new Date(l.t)) === k).reduce((a, l) => a + l.min, 0);
-  const rows = days.map((k) => { const a = S.activity[k] || {}; const label = new Date(k + 'T12:00').toLocaleDateString(isPl() ? 'pl-PL' : undefined, { weekday: 'short', day: 'numeric' }); return `<tr><th scope="row">${label}</th><td>${a.flags || 0}</td><td>${a.maths || 0}</td><td>${a.spell || 0}</td><td>${a.zoom || 0}</td><td>${S.wallet.byDay[k] || 0}</td><td>${spentOn(k)}</td></tr>`; }).join('');
+  const rows = days.map((k) => { const a = S.activity[k] || {}; const label = new Date(k + 'T12:00').toLocaleDateString(isPl() ? 'pl-PL' : undefined, { weekday: 'short', day: 'numeric' }); return `<tr><th scope="row">${label}</th><td>${a.flags || 0}</td><td>${a.maths || 0}</td><td>${a.spell || 0}</td><td>${a.zoom || 0}</td><td>${a.cars || 0}</td><td>${a.stars || 0}</td><td>${S.wallet.byDay[k] || 0}</td><td>${spentOn(k)}</td></tr>`; }).join('');
   const stepper = (id, label, val, unit = '') => `<div class="toggle"><span>${label}</span><span class="stepper"><button type="button" class="iconbtn" data-step="${id}" data-d="-1" aria-label="${L('Less', 'Mniej')}">−</button><b id="${id}Val">${val}${unit}</b><button type="button" class="iconbtn" data-step="${id}" data-d="1" aria-label="${L('More', 'Więcej')}">+</button></span></div>`;
   let confirmReset = false;
   app.innerHTML = `<div class="topbar"><h1 class="title grow">${L('Grown-ups', 'Dorośli')}</h1><button type="button" class="btn white" id="lock" style="min-height:44px;font-size:15px">${L('Lock', 'Zablokuj')}</button></div>
   <section class="card"><div class="fred" style="font-size:20px;font-weight:600;margin-bottom:8px">${L('Last 7 days', 'Ostatnie 7 dni')}</div>
-    <div class="tablewrap"><table class="report"><thead><tr><th scope="col">${L('Day', 'Dzień')}</th><th scope="col">${L('Flags', 'Flagi')}</th><th scope="col">${L('Maths', 'Mat.')}</th><th scope="col">${L('Spell', 'Pis.')}</th><th scope="col">${L('Zoom', 'Zbl.')}</th><th scope="col">Min +</th><th scope="col">Min −</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="tablewrap"><table class="report"><thead><tr><th scope="col">${L('Day', 'Dzień')}</th><th scope="col">${L('Flags', 'Flagi')}</th><th scope="col">${L('Maths', 'Mat.')}</th><th scope="col">${L('Spell', 'Pis.')}</th><th scope="col">${L('Zoom', 'Zbl.')}</th><th scope="col">${L('Cars', 'Auta')}</th><th scope="col">${L('Stars', 'Gw.')}</th><th scope="col">Min +</th><th scope="col">Min −</th></tr></thead><tbody>${rows}</tbody></table></div>
     <div class="small muted" style="margin-top:6px">${L('Questions answered each day, minutes earned and minutes spent. Balance now:', 'Odpowiedzi każdego dnia, zdobyte i wydane minuty. Stan konta:')} <b>${S.wallet.balance} min</b>.</div></section>
   <section class="card" style="display:flex;flex-direction:column;gap:12px"><div class="fred" style="font-size:20px;font-weight:600">${L('Minutes rules', 'Zasady minut')}</div>
     ${stepper('cap', L('Most minutes he can earn a day', 'Najwięcej minut do zdobycia dziennie'), S.parent.cap, ' min')}
@@ -247,7 +251,15 @@ const BADGES = [
   { id: 'hour', name: 'Hour Hero', desc: 'Earn 60 minutes in total', bg: '#FFC83D', art: () => ICON.clockIcon('#1C2B4A', 44), test: () => S.wallet.total >= 60 },
   { id: 'daily', name: 'Daily Champ', desc: "Finish a daily challenge", bg: '#2F6BFF', art: () => ICON.bolt(44), test: () => !!S.dailyDone },
   { id: 'week', name: 'Week Streak', desc: 'Play 7 days in a row', bg: '#FF7A2F', art: () => ICON.fire(44, '#fff'), test: () => streak() >= 7 },
-  { id: 'allround', name: 'All-Rounder', desc: 'Play all 4 subjects in one day', bg: '#7B5CFF', art: () => ICON.star(44), test: () => { const a = S.activity[today()] || {}; return a.flags && a.maths && a.spell && a.zoom; } }
+  { id: 'carspot', name: 'Car Spotter', desc: 'Name 20 different cars', bg: '#C8323A', art: () => ICON_CAR('#fff', 44), test: () => carsSpotted() >= 20 },
+  { id: 'carmodel', name: 'Model Expert', desc: 'Get 15 car models right', bg: '#1C2B4A', art: () => ICON_CAR('#FFC83D', 44), test: () => Object.keys(S.cars.models).length >= 15 },
+  { id: 'carclose', name: 'Headlight Hero', desc: 'Name 10 cars at the closest zoom', bg: '#E05A00', art: () => ICON.zoom('#fff', 40), test: () => S.cars.close >= 10 },
+  { id: 'cartop', name: 'Car Genius', desc: 'Reach the top cars level', bg: '#FFC83D', art: () => ICON_CAR('#1C2B4A', 44), test: () => S.cars.level >= MAX_CARS },
+  { id: 'stargazer', name: 'Stargazer', desc: 'Name 10 different constellations', bg: '#3B3F9E', art: () => ICON_STAR('#FFC83D', 40), test: () => skyKnown() >= 10 },
+  { id: 'dots', name: 'Dot Joiner', desc: 'Draw 10 constellations', bg: '#1C2150', art: () => ICON_STAR('#fff', 40), test: () => Object.values(S.sky.joined).reduce((a, n) => a + n, 0) >= 10 },
+  { id: 'hopper', name: 'Star Hopper', desc: 'Find every star in Star Hop', bg: '#5B3FD9', art: () => ICON_STAR('#9FB4FF', 40), test: () => Object.keys(S.sky.hops).length >= HOPS.length },
+  { id: 'skytop', name: 'Astronomer', desc: 'Reach the top stars level', bg: '#1C2B4A', art: () => ICON_STAR('#FFC83D', 44), test: () => S.sky.level >= MAX_SKY },
+  { id: 'allround', name: 'All-Rounder', desc: 'Play 4 subjects in one day', bg: '#7B5CFF', art: () => ICON.star(44), test: () => { const a = S.activity[today()] || {}; return ['flags', 'maths', 'spell', 'zoom', 'cars', 'stars'].filter((k) => a[k]).length >= 4; } }
 ];
 const BADGES_PL = {
   first: ['Pierwsza flaga', 'Rozpoznaj pierwszą flagę'], europe: ['Odkrywca Europy', 'Poznaj 15 flag z Europy'], africa: ['As Afryki', 'Poznaj 15 flag z Afryki'],
@@ -259,7 +271,9 @@ const BADGES_PL = {
   speller: ['Super pisarz', 'Napisz dobrze 50 słów'], bee: ['Ortograficzna pszczoła', 'Osiągnij 4. poziom pisowni'], wordwiz: ['Czarodziej słów', 'Osiągnij najwyższy poziom pisowni'],
   sharp: ['Sokole oko', 'Zgadnij 10 zdjęć przy pierwszym zbliżeniu'], birds: ['Obserwator ptaków', 'Rozpoznaj 15 różnych ptaków'], wild: ['Ekspert przyrody', 'Rozpoznaj 20 różnych zwierząt'],
   firstmin: ['Pierwsza minuta', 'Zdobądź pierwszą minutę'], hour: ['Bohater godziny', 'Zdobądź łącznie 60 minut'], daily: ['Mistrz dnia', 'Ukończ wyzwanie dnia'],
-  week: ['Tydzień z rzędu', 'Graj 7 dni z rzędu'], allround: ['Wszechstronny', 'Zagraj we wszystkie 4 przedmioty jednego dnia']
+  week: ['Tydzień z rzędu', 'Graj 7 dni z rzędu'], allround: ['Wszechstronny', 'Zagraj w 4 przedmioty jednego dnia'],
+  carspot: ['Łowca aut', 'Rozpoznaj 20 różnych aut'], carmodel: ['Ekspert od modeli', 'Zgadnij 15 modeli aut'], carclose: ['Bohater reflektorów', 'Rozpoznaj 10 aut przy największym zbliżeniu'], cartop: ['Geniusz motoryzacji', 'Osiągnij najwyższy poziom aut'],
+  stargazer: ['Obserwator gwiazd', 'Rozpoznaj 10 różnych gwiazdozbiorów'], dots: ['Mistrz kropek', 'Narysuj 10 gwiazdozbiorów'], hopper: ['Gwiezdny skoczek', 'Znajdź każdą gwiazdę w Gwiezdnych skokach'], skytop: ['Astronom', 'Osiągnij najwyższy poziom gwiazd']
 };
 const bName = (b) => (isPl() && BADGES_PL[b.id] ? BADGES_PL[b.id][0] : b.name);
 const bDesc = (b) => (isPl() && BADGES_PL[b.id] ? BADGES_PL[b.id][1] : b.desc);
@@ -270,12 +284,13 @@ function checkBadges() {
 }
 function medal(b, earned) { return `<span class="medal ${earned ? '' : 'locked'}" style="background:${b.bg}">${earned ? b.art() : ICON.lock}</span>`; }
 SCREENS.badges = function () {
-  const n = BADGES.filter((b) => S.badges[b.id]).length;
+  const list = BADGES.filter((b) => CARS_ON || !b.id.startsWith('car'));
+  const n = list.filter((b) => S.badges[b.id]).length;
   app.innerHTML = `<div class="topbar"><h1 class="title">${L('My sticker book', 'Mój album naklejek')}</h1></div>
-  <section class="card"><div class="row between small" style="font-weight:800"><span>${n} ${L('of', 'z')} ${BADGES.length} ${L('stickers', 'naklejek')}</span><span class="muted">${S.stars} ${L('stars', plPlural(S.stars, 'gwiazdka', 'gwiazdki', 'gwiazdek'))}</span></div>
-    <div class="bar" style="margin-top:8px"><span style="width:${Math.round((n / BADGES.length) * 100)}%"></span></div></section>
+  <section class="card"><div class="row between small" style="font-weight:800"><span>${n} ${L('of', 'z')} ${list.length} ${L('stickers', 'naklejek')}</span><span class="muted">${S.stars} ${L('stars', plPlural(S.stars, 'gwiazdka', 'gwiazdki', 'gwiazdek'))}</span></div>
+    <div class="bar" style="margin-top:8px"><span style="width:${Math.round((n / list.length) * 100)}%"></span></div></section>
   <section class="badges" aria-label="${L('Badges', 'Odznaki')}">
-    ${BADGES.map((b) => { const e = !!S.badges[b.id]; return `<div class="badge">${medal(b, e)}<span class="bn" ${e ? '' : 'style="color:#5A6785"'}>${bName(b)}</span><span class="bd">${bDesc(b)}</span></div>`; }).join('')}
+    ${list.map((b) => { const e = !!S.badges[b.id]; return `<div class="badge">${medal(b, e)}<span class="bn" ${e ? '' : 'style="color:#5A6785"'}>${bName(b)}</span><span class="bd">${bDesc(b)}</span></div>`; }).join('')}
   </section>
   ${navHtml('badges')}`;
   bindNav();

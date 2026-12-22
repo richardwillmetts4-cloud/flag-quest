@@ -13,6 +13,8 @@ function defaults() {
     maths: { level: 3, total: 0, tables: {}, clockBest: 0 },
     spell: { level: 1, words: {}, total: 0 },
     zoom: { stats: {}, sharp: 0, cat: 'all' },
+    cars: { stats: {}, models: {}, level: 2, close: 0, typed: 0 },
+    sky: { stats: {}, joined: {}, hops: {}, level: 1 },
     wallet: { balance: 0, carry: 0, total: 0, byDay: {}, log: [] },
     parent: { pin: '', cap: 30, rate: 5, school: '' },
     activity: {}
