@@ -1,1 +1,1487 @@
-{}
+{
+"volkswagen-golf": {
+"make": "Volkswagen",
+"model": "Golf",
+"id": "828ac825-cd83-4bb8-8ad5-51f894be176a",
+"title": "Volkswagen Golf GTI Cabrio",
+"artist": "David Villarreal Fernández",
+"license": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/34698467@N03/10052707673"
+},
+"volkswagen-beetle": {
+"make": "Volkswagen",
+"model": "Beetle",
+"id": "699280a8-8eae-431c-b679-d247212e0633",
+"title": "1974 Volkswagen Beetle (B&R Towing 2016 Car Show)",
+"artist": "@CarShowShooter",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/77363333@N08/28159627500"
+},
+"volkswagen-polo": {
+"make": "Volkswagen",
+"model": "Polo",
+"id": "20ad39d5-253a-4b18-b85a-47bfb89b0d7a",
+"title": "1990's Volkswagen Polo",
+"artist": "harry_nl",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/23363966@N02/52468274485"
+},
+"volkswagen-transporter": {
+"make": "Volkswagen",
+"model": "Transporter",
+"id": "b7296546-1ab4-4711-8a17-8c0deac9756a",
+"title": "IJsselstein: Volkswagen Transporter Twin Cabin",
+"artist": "harry_nl",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/23363966@N02/3898100238"
+},
+"ford-mustang": {
+"make": "Ford",
+"model": "Mustang",
+"id": "9a8e931d-8196-4fb8-800d-2d442e2056e5",
+"title": "Ford Mustang",
+"artist": "Adrian Kot",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/94858012@N07/52500592837"
+},
+"ford-fiesta": {
+"make": "Ford",
+"model": "Fiesta",
+"id": "25f0f3be-b9c6-4473-9a9e-1ddd12d8bae5",
+"title": "Ford Fiesta",
+"artist": "lorentey",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/25246181@N00/6449742"
+},
+"ford-focus": {
+"make": "Ford",
+"model": "Focus",
+"id": "bbd120bb-3b6a-4ae0-9c08-ab161fb7daf3",
+"title": "ORANGE - FORD FOCUS ST",
+"artist": "CARLOS62",
+"license": "CC BY-NC 2.0",
+"url": "https://www.flickr.com/photos/82887550@N00/481569042"
+},
+"ford-model-t": {
+"make": "Ford",
+"model": "Model T",
+"id": "93fc31fb-abb4-49d2-9035-017a355d9ae2",
+"title": "Family in a Ford Model T c1920",
+"artist": "crackdog",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/88645472@N00/4711798085"
+},
+"bmw-3-series": {
+"make": "BMW",
+"model": "3 Series",
+"id": "3d8ae14d-4ca4-4527-8a32-2e6820209a04",
+"title": "BMW 3 series",
+"artist": "lightrace",
+"license": "CC BY-NC 2.0",
+"url": "https://www.flickr.com/photos/72312878@N00/4563561671"
+},
+"bmw-i8": {
+"make": "BMW",
+"model": "i8",
+"id": "4a9f33f4-4170-49cc-82da-c577b0ab5c5b",
+"title": "BMW i8 2014",
+"artist": "Falcon_33",
+"license": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/93592003@N04/14825404880"
+},
+"bmw-m3": {
+"make": "BMW",
+"model": "M3",
+"id": "9fcfa84b-c16b-4c24-87d7-f007282b64a4",
+"title": "BMW M3 E46 + E34",
+"artist": "raito.akehanareru",
+"license": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/109740338@N03/15621402140"
+},
+"mercedes-benz-g-class": {
+"make": "Mercedes-Benz",
+"model": "G-Class",
+"id": "e2a6ea82-851d-4660-b6ec-1a81b2505bab",
+"title": "PRIOR-DESIGN Widebody Aerodynamic-Kit for Mercedes G-Class [w463]",
+"artist": "Prior Design NA (priordesignusa.com)",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/49500824@N02/10442726194"
+},
+"mercedes-benz-s-class": {
+"make": "Mercedes-Benz",
+"model": "S-Class",
+"id": "7cf63356-7e5b-4b56-a3b8-51bf8a4d02b6",
+"title": "Mercedes-Benz S-Class",
+"artist": "wilco737",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/24483043@N04/14566953731"
+},
+"mercedes-benz-sls-amg": {
+"make": "Mercedes-Benz",
+"model": "SLS AMG",
+"id": "04515533-5d77-4ee6-bac0-4dd083bf622a",
+"title": "Render - Mercedes-Benz SLS AMG By Alang7™",
+"artist": "Alang7™",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/99610616@N02/20304177920"
+},
+"audi-a4": {
+"make": "Audi",
+"model": "A4",
+"id": "de7d36f0-1186-42f0-b2b1-9b03af1e62e1",
+"title": "Audi A4 on CW-5 Matte Black Machined Face",
+"artist": "Concavo Wheels",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/77888731@N08/13316094924"
+},
+"audi-tt": {
+"make": "Audi",
+"model": "TT",
+"id": "38610b75-3e88-40d3-92cf-c608b5afff02",
+"title": "Audi TT Rieger Tuning",
+"artist": "Michi1308",
+"license": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/22256255@N05/2148815498"
+},
+"porsche-911": {
+"make": "Porsche",
+"model": "911",
+"id": "e90fb203-05f3-4125-a0a0-2c1fc3cdce66",
+"title": "Porsche 911 1990",
+"artist": "Alpat",
+"license": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/14136333@N00/5010596357"
+},
+"porsche-cayenne": {
+"make": "Porsche",
+"model": "Cayenne",
+"id": "8ade0251-e5dd-4177-96a1-9d11572e9ab8",
+"title": "Porsche Cayenne",
+"artist": "KevHaworthPhotography",
+"license": "CC BY-NC 2.0",
+"url": "https://www.flickr.com/photos/62652077@N06/8643710403"
+},
+"porsche-taycan": {
+"make": "Porsche",
+"model": "Taycan",
+"id": "545475f7-9136-460f-bd66-07b154853e40",
+"title": "Porsche Taycan Turbo",
+"artist": "rvandermaar",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/83468718@N06/48769445271"
+},
+"porsche-918-spyder": {
+"make": "Porsche",
+"model": "918 Spyder",
+"id": "3c581a3a-3c73-4853-8976-dc3a27667e61",
+"title": "Porsche 918 Spyder",
+"artist": "Chris Wevers",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/37912863@N05/4984323818"
+},
+"ferrari-f40": {
+"make": "Ferrari",
+"model": "F40",
+"id": "1a08be78-336f-451a-8580-259da3548805",
+"title": "Ferrari F40",
+"artist": "FurLined",
+"license": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/8752533@N04/4616341592"
+},
+"ferrari-laferrari": {
+"make": "Ferrari",
+"model": "LaFerrari",
+"id": "ab3d1dd2-b9de-44e8-855c-a782f45330c6",
+"title": "Ferrari LaFerrari",
+"artist": "*AM*Photography",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/89813820@N06/15379186369"
+},
+"ferrari-488": {
+"make": "Ferrari",
+"model": "488",
+"id": "868d33c2-54e8-4bcd-b513-7af06a352d72",
+"title": "Ferrari 488 GTB",
+"artist": "peterolthof",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/61768986@N02/20740811346"
+},
+"ferrari-testarossa": {
+"make": "Ferrari",
+"model": "Testarossa",
+"id": "29dfabcc-53c8-44e2-95ed-a941dbeaea96",
+"title": "Ferrari Testarossa (Cars & Coffee Of The Upstate)",
+"artist": "@CarShowShooter",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/77363333@N08/44946970434"
+},
+"lamborghini-aventador": {
+"make": "Lamborghini",
+"model": "Aventador",
+"id": "9507d00b-a69f-487e-bfa7-2edac7d4a4e5",
+"title": "Aventador.",
+"artist": "Damian Morys Photography",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/26977717@N02/7924516976"
+},
+"lamborghini-huracan": {
+"make": "Lamborghini",
+"model": "Huracán",
+"id": "8f12564f-8ea5-4e23-b7de-9f094dfac9af",
+"title": "Lamborghini Huracán Super Trofeo",
+"artist": "Charles Siritho",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/30364906@N08/16867065842"
+},
+"lamborghini-countach": {
+"make": "Lamborghini",
+"model": "Countach",
+"id": "b3f661cf-5d4e-4040-9b41-3f1b2599da2a",
+"title": "Lamborghini Countach, Diablo SV and Murciélago",
+"artist": "exfordy",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/32659528@N00/2556493273"
+},
+"lamborghini-urus": {
+"make": "Lamborghini",
+"model": "Urus",
+"id": "5a08ba4f-183c-4ba6-b91f-f47db38035e2",
+"title": "Lamborghini Urus",
+"artist": "Otis Blank",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/28413589@N04/7978099184"
+},
+"mclaren-f1": {
+"make": "McLaren",
+"model": "F1",
+"id": "d116cf40-87af-446c-a428-0521cc3c1267",
+"title": "David Clark - 1995 McLaren F1 GTR 06R at the 2017 Goodwood 75th Members Meeting (Photo 1)",
+"artist": "Dave Adams Automotive Images",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/8521944@N05/33396349982"
+},
+"mclaren-p1": {
+"make": "McLaren",
+"model": "P1",
+"id": "ef3ac85e-dd19-4f2d-8261-eb62f820a99b",
+"title": "McLaren P1",
+"artist": "David Villarreal Fernández",
+"license": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/34698467@N03/8546266220"
+},
+"mclaren-720s": {
+"make": "McLaren",
+"model": "720S",
+"id": "2688e680-c9a1-43c4-91f7-fa078c55be48",
+"title": "McLaren 720s",
+"artist": "crash71100",
+"license": "CC0",
+"url": "https://www.flickr.com/photos/152930510@N02/51515843485"
+},
+"bugatti-veyron": {
+"make": "Bugatti",
+"model": "Veyron",
+"id": "471a5f48-6ec0-4769-9196-16c939416f4d",
+"title": "°EXPLORE° Bugatti Veyron Sang Noir",
+"artist": "Philipp Lücke",
+"license": "CC BY-NC 2.0",
+"url": "https://www.flickr.com/photos/25489182@N04/5026516834"
+},
+"bugatti-chiron": {
+"make": "Bugatti",
+"model": "Chiron",
+"id": "ddfafc14-d16d-4bc6-b9af-690af16a7d77",
+"title": "Bugatti Chiron",
+"artist": "desmodex",
+"license": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/55679727@N08/25527603831"
+},
+"bugatti-type-35": {
+"make": "Bugatti",
+"model": "Type 35",
+"id": "b059e49b-9109-4196-92b1-6141637878b6",
+"title": "Bugatti Type 35 1925",
+"artist": "tautaudu02",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/54410944@N04/12243138595"
+},
+"honda-civic": {
+"make": "Honda",
+"model": "Civic",
+"id": "85687c3d-3083-40f1-bece-13019a40340d",
+"title": "Honda Civic eg6",
+"artist": "w3i_yu",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/24217010@N08/5290525116"
+},
+"honda-jazz": {
+"make": "Honda",
+"model": "Jazz",
+"id": "648c5dc8-8cc4-437d-8133-b8e711013b59",
+"title": "Honda Jazz",
+"artist": "w3i_yu",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/24217010@N08/3075994617"
+},
+"honda-nsx": {
+"make": "Honda",
+"model": "NSX",
+"id": "b350df42-5d46-4da3-a407-abd5b3f98aa0",
+"title": "Honda NSX",
+"artist": "crash71100",
+"license": "CC0",
+"url": "https://www.flickr.com/photos/152930510@N02/32159642818"
+},
+"nissan-gt-r": {
+"make": "Nissan",
+"model": "GT-R",
+"id": "cb29e176-1592-4056-8086-d04f9efba703",
+"title": "Nissan GT-R Track Pack",
+"artist": "David Villarreal Fernández",
+"license": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/34698467@N03/8711680062"
+},
+"nissan-leaf": {
+"make": "Nissan",
+"model": "Leaf",
+"id": "6e3c2d31-b53e-49e2-9192-9e87876039fe",
+"title": "Electric Taxi - Nissan Leaf - Green & Energy",
+"artist": "Otmezger",
+"license": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/60554670@N03/5891580892"
+},
+"nissan-qashqai": {
+"make": "Nissan",
+"model": "Qashqai",
+"id": "996b0f47-3aa0-4006-9421-077799373a05",
+"title": "2014 Nissan Qashqai Right Side",
+"artist": "Carleasingmadesimpletm",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/107919534@N07/10926887704"
+},
+"mini-mini-hatch": {
+"make": "Mini",
+"model": "Hatch",
+"id": "98dac184-f4b7-488f-994f-b501f27f88f7",
+"title": "MINI Cooper S",
+"artist": "Martin de Witte",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/50188369@N00/9581540503"
+},
+"mini-classic-mini": {
+"make": "Mini",
+"model": "Classic",
+"id": "2b46ba71-baf2-40a5-a29e-27a0afa4a8ee",
+"title": "Mini - Knebworth Classic Car Show 2013",
+"artist": "Airwolfhound",
+"license": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/24874528@N04/9589797697"
+},
+"fiat-500": {
+"make": "Fiat",
+"model": "500",
+"id": "d70fc4f0-805a-4aa4-924f-8183d8353974",
+"title": "Fiat 500 in Torino",
+"artist": "photobeppus",
+"license": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/65517846@N03/5995419706"
+},
+"fiat-panda": {
+"make": "Fiat",
+"model": "Panda",
+"id": "99176c42-02b0-410f-895e-11a2b7ab85cc",
+"title": "1999 Fiat Panda 900 Young & Ford Fiesta ST",
+"artist": "Rutger van der Maar",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/83468718@N06/52572429757"
+},
+"fiat-nuova-500": {
+"make": "Fiat",
+"model": "Nuova 500",
+"id": "368dbfdd-8bab-469f-9902-8dacb55e65cf",
+"title": "1957 - 1977 Fiat Nuova 500",
+"artist": "Georg Sander",
+"license": "CC BY-NC 2.0",
+"url": "https://www.flickr.com/photos/7960563@N07/7253387408"
+},
+"fiat-126p": {
+"make": "Fiat",
+"model": "126p",
+"id": "504ce156-6e8c-4426-91c4-724faca3885b",
+"title": "3 x FIAT 126p",
+"artist": "altotemi",
+"license": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/66490057@N07/14178502454"
+},
+"land-rover-defender": {
+"make": "Land Rover",
+"model": "Defender",
+"id": "03d6809a-8567-4395-b142-01fd9e49eef0",
+"title": "First vehicle driven (1990 Land Rover Defender 3.5 V8)",
+"artist": "charles cars",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/92622665@N08/15014374973"
+},
+"land-rover-range-rover": {
+"make": "Land Rover",
+"model": "Range Rover",
+"id": "efd6411a-133f-4fe8-8512-cb9bf0e4eb51",
+"title": "1971 Land Rover Range Rover 3.5 V8",
+"artist": "Rutger van der Maar",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/83468718@N06/51887670037"
+},
+"land-rover-discovery": {
+"make": "Land Rover",
+"model": "Discovery",
+"id": "b45a79a4-7736-4b2f-af36-2f5f3925d082",
+"title": "Land Rover Discovery 4 SDV6 SE - Best All Terrain 4WD - Australias Best Cars",
+"artist": "The National Roads and Motorists' Association",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/54731423@N04/6428026701"
+},
+"jeep-wrangler": {
+"make": "Jeep",
+"model": "Wrangler",
+"id": "1fe3e481-3cbb-48b6-aef5-ff1b9e5b53b0",
+"title": "Jeep Wrangler",
+"artist": "Spanish Coches",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/39302751@N06/5002073538"
+},
+"jeep-grand-cherokee": {
+"make": "Jeep",
+"model": "Grand Cherokee",
+"id": "ee7b5a44-8631-4266-819d-eb4b817ebc21",
+"title": "Jeep Grand Cherokee SRT8",
+"artist": "Autoviva.com",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/60162857@N08/6144675586"
+},
+"jeep-renegade": {
+"make": "Jeep",
+"model": "Renegade",
+"id": "464b711d-c79d-46d2-b1c7-8f650339daa6",
+"title": "New Jeep Renegade",
+"artist": "harry_nl",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/23363966@N02/15565376234"
+},
+"tesla-model-3": {
+"make": "Tesla",
+"model": "Model 3",
+"id": "c07ef975-e5b3-4003-9902-dbce7e1adfb8",
+"title": "2018-03-24_03-30-52",
+"artist": "steevithak",
+"license": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/8386148@N06/27122413748"
+},
+"tesla-cybertruck": {
+"make": "Tesla",
+"model": "Cybertruck",
+"id": "e110d88d-1379-42f5-9ce6-faaca95ae624",
+"title": "2024 Tesla Cybertruck",
+"artist": "Rutger van der Maar",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/83468718@N06/54036017244"
+},
+"tesla-model-x": {
+"make": "Tesla",
+"model": "Model X",
+"id": "85b363a1-d638-4d6b-9b4b-a9ce7af7aa25",
+"title": "Tesla Model X at DFJ, under the wing of the Falcon-wing doors.",
+"artist": "jurvetson",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/44124348109@N01/21980407905"
+},
+"aston-martin-db5": {
+"make": "Aston Martin",
+"model": "DB5",
+"id": "251086bc-212d-46d6-8eca-fcea2366d156",
+"title": "Aston Martin DB5",
+"artist": "pyntofmyld",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/84012662@N00/2687247462"
+},
+"aston-martin-vantage": {
+"make": "Aston Martin",
+"model": "Vantage",
+"id": "10edcbd0-54a8-4849-bbc3-393e5df44207",
+"title": "Aston Martin Vantage GT3",
+"artist": "www.wbayer.com - www.facebook.com/wbayercom",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/76319087@N08/16156489954"
+},
+"aston-martin-dbs": {
+"make": "Aston Martin",
+"model": "DBS",
+"id": "8d6b8115-1f6b-4b1a-9b68-581e22eeada6",
+"title": "aston martin DBS",
+"artist": "Benoit cars",
+"license": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/67847534@N03/15900337136"
+},
+"rolls-royce-phantom": {
+"make": "Rolls-Royce",
+"model": "Phantom",
+"id": "af542686-1ab4-4c2d-aaba-5d4ea8b82c3d",
+"title": "Rolls Royce Phantom Drophead Coupé",
+"artist": "Spanish Coches",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/39302751@N06/8884004914"
+},
+"rolls-royce-cullinan": {
+"make": "Rolls-Royce",
+"model": "Cullinan",
+"id": "ac106a34-a363-4fa7-8c4e-6bc0e8501197",
+"title": "Rolls-Royce Cullinan 6.75 V12 from Switzerland",
+"artist": "Rutger van der Maar",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/83468718@N06/49393666896"
+},
+"rolls-royce-ghost": {
+"make": "Rolls-Royce",
+"model": "Ghost",
+"id": "3ca47ca5-9ee4-4f4a-bb16-864e5204d822",
+"title": "Rolls Royce Ghost by Alpina",
+"artist": "lightrace",
+"license": "CC BY-NC 2.0",
+"url": "https://www.flickr.com/photos/72312878@N00/5646500450"
+},
+"bentley-continental-gt": {
+"make": "Bentley",
+"model": "Continental GT",
+"id": "0c7c51e0-8511-407d-a68f-17f9c079f64c",
+"title": "Lamborghini Murciélago LP640, Lamborghini Gallardo Superleggera, Bentley Continental GT Speed and Be",
+"artist": "Michi1308",
+"license": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/22256255@N05/2206926226"
+},
+"bentley-bentayga": {
+"make": "Bentley",
+"model": "Bentayga",
+"id": "cf1a5a9e-fcc2-489b-8e5b-b1ef080cd753",
+"title": "Bentley Bentayga",
+"artist": "crash71100",
+"license": "CC0",
+"url": "https://www.flickr.com/photos/152930510@N02/40138895323"
+},
+"bentley-mulsanne": {
+"make": "Bentley",
+"model": "Mulsanne",
+"id": "2ab74b72-0aef-4b99-aa9a-3d44164c1b58",
+"title": "2011 Bentley Mulsanne",
+"artist": "Otis Blank",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/28413589@N04/5043144609"
+},
+"volvo-xc90": {
+"make": "Volvo",
+"model": "XC90",
+"id": "35c4d070-7e9a-49bf-954a-09d823034bbc",
+"title": "Volvo XC90 and Audi Q7",
+"artist": "thomasrdotorg",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/28135215@N00/875544732"
+},
+"volvo-240": {
+"make": "Volvo",
+"model": "240",
+"id": "9d1ce1d9-2eeb-488d-b0a0-1dd718219f80",
+"title": "Volvo 240 GL",
+"artist": "nakhon100",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/8058098@N07/6041839448"
+},
+"volvo-xc40": {
+"make": "Volvo",
+"model": "XC40",
+"id": "84e3e17e-70d8-41fd-9ff5-222c1e5c5efb",
+"title": "European Car of the Year 2018: Volvo XC40",
+"artist": "harry_nl",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/23363966@N02/40850916784"
+},
+"skoda-octavia": {
+"make": "Škoda",
+"model": "Octavia",
+"id": "084ebfe4-2b82-466c-ae58-f5d455394712",
+"title": "Škoda Octavia Combi 'Servicemobil'",
+"artist": "harry_nl",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/23363966@N02/52267582381"
+},
+"skoda-fabia": {
+"make": "Škoda",
+"model": "Fabia",
+"id": "8d37ab6e-9cee-439c-82d3-a5657342738d",
+"title": "New Škoda Fabia",
+"artist": "harry_nl",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/23363966@N02/16419497151"
+},
+"skoda-kodiaq": {
+"make": "Škoda",
+"model": "Kodiaq",
+"id": "8cbfb54b-9e6d-4785-b776-5dfdabc11372",
+"title": "2017 Škoda Kodiaq",
+"artist": "harry_nl",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/23363966@N02/34585729520"
+},
+"chevrolet-corvette": {
+"make": "Chevrolet",
+"model": "Corvette",
+"id": "8020ccc7-dd8e-44bd-b3be-c004e191cf3f",
+"title": "Geoff Hobbs - 1963 Chevrolet Corvette Grand Sport (Continuation) at the 2016 Silverstone Classic Med",
+"artist": "Dave Adams Automotive Images",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/8521944@N05/26897042062"
+},
+"chevrolet-camaro": {
+"make": "Chevrolet",
+"model": "Camaro",
+"id": "ce899c4e-9c6d-4278-9b08-beaf4bee7729",
+"title": "2010 Chevrolet Camaro Convertible",
+"artist": "jasonb42882",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/20978090@N07/2259640873"
+},
+"chevrolet-bel-air": {
+"make": "Chevrolet",
+"model": "Bel Air",
+"id": "d50b0c73-e0fb-403e-aeae-bf9fa3aed14c",
+"title": "1953 Chevrolet Bel Air",
+"artist": "Brain Toad (no longer used)",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/30932831@N00/3405420940"
+},
+"dodge-challenger": {
+"make": "Dodge",
+"model": "Challenger",
+"id": "f705b65f-d49d-412c-bbb5-5403263481a6",
+"title": "Dodge Challenger",
+"artist": "Brett Levin Photography",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/51117559@N03/6989471766"
+},
+"dodge-viper": {
+"make": "Dodge",
+"model": "Viper",
+"id": "a5073b9b-a918-4e71-a290-620315090d15",
+"title": "Nadine Geary and Florent Moulin - 1998 Dodge Viper GTS-R at the 2015 Silverstone Classic (Photo 1)",
+"artist": "Dave Adams Automotive Images",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/8521944@N05/20330461528"
+},
+"dodge-charger": {
+"make": "Dodge",
+"model": "Charger",
+"id": "c4acd18d-5b1f-412a-8999-1d21557793b4",
+"title": "Dodge Charger SRT8 - 3/4 View",
+"artist": "sidehike",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/81177767@N00/450106174"
+},
+"koenigsegg-agera": {
+"make": "Koenigsegg",
+"model": "Agera",
+"id": "487d06be-563d-469f-b951-816187bb8764",
+"title": "Koenigsegg Agera in Le Mans 2013 parade's",
+"artist": "David Villarreal Fernández",
+"license": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/34698467@N03/10001386594"
+},
+"koenigsegg-jesko": {
+"make": "Koenigsegg",
+"model": "Jesko",
+"id": "c0ab01d9-bf45-4387-9df8-95fe49677465",
+"title": "Koenigsegg Jesko",
+"artist": "Alexandre Prevot",
+"license": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/32569229@N06/48278937296"
+},
+"koenigsegg-regera": {
+"make": "Koenigsegg",
+"model": "Regera",
+"id": "4dd430f4-f3a9-40e8-bb91-06fd596f1549",
+"title": "Koenigsegg Regera",
+"artist": "Falcon_33",
+"license": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/93592003@N04/16608154178"
+},
+"pagani-zonda": {
+"make": "Pagani",
+"model": "Zonda",
+"id": "00861f5d-f36d-4d1a-bee9-3e494dbe7be7",
+"title": "Pagani Zonda Revolucion",
+"artist": "1GrandPooBah",
+"license": "Public domain",
+"url": "https://www.flickr.com/photos/84727038@N03/10778566985"
+},
+"pagani-huayra": {
+"make": "Pagani",
+"model": "Huayra",
+"id": "9939752c-38a3-43b9-97f5-b2f24525c944",
+"title": "Pagani Huayra",
+"artist": "Otis Blank",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/28413589@N04/8963601053"
+},
+"pagani-utopia": {
+"make": "Pagani",
+"model": "Utopia",
+"id": "47085412-3183-4f33-be6b-4cd4eeec3248",
+"title": "Pagani Utopia",
+"artist": "Alexandre Prevot",
+"license": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/32569229@N06/54540500155"
+},
+"lotus-elise": {
+"make": "Lotus",
+"model": "Elise",
+"id": "ccf26ce3-4c90-4c71-9ab9-b893aade66b2",
+"title": "Pacman and the Lotus Elise",
+"artist": "The Pug Father",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/76929828@N00/293121440"
+},
+"lotus-evora": {
+"make": "Lotus",
+"model": "Evora",
+"id": "0ed117fe-e607-481e-8dc3-4bbf60ea2a51",
+"title": "Lotus Evora - Knebworth Classic Car Show 2013",
+"artist": "Airwolfhound",
+"license": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/24874528@N04/9592548578"
+},
+"lotus-esprit": {
+"make": "Lotus",
+"model": "Esprit",
+"id": "c5289131-9326-4278-bc2d-b6bdd48b31bd",
+"title": "Peter Downes - 1996 Lotus Esprit GT1 at the 2017 Goodwood 75th Members Meeting (Photo 1)",
+"artist": "Dave Adams Automotive Images",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/8521944@N05/32999456934"
+},
+"jaguar-e-type": {
+"make": "Jaguar",
+"model": "E-Type",
+"id": "3dc1f83c-06ec-468f-8979-8e4e7d926093",
+"title": "Cliff Gray - 1962 Jaguar E-Type at the 2015 Silverstone Classic (Photo 1)",
+"artist": "Dave Adams Automotive Images",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/8521944@N05/20175775136"
+},
+"jaguar-f-type": {
+"make": "Jaguar",
+"model": "F-Type",
+"id": "55fb54c0-61ae-4d0c-b0eb-62d74e3cbf44",
+"title": "Jaguar F-type",
+"artist": "Benoit cars",
+"license": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/67847534@N03/14838027820"
+},
+"jaguar-f-pace": {
+"make": "Jaguar",
+"model": "F-Pace",
+"id": "3d1f5121-5281-4c12-b79a-c133a554949a",
+"title": "Jaguar F-PACE Tested To Extremes",
+"artist": "jaguarmena",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/56721991@N06/20076691402"
+},
+"citroen-2cv": {
+"make": "Citroën",
+"model": "2CV",
+"id": "0f91b67b-5e52-4f02-954e-c8ce80c2864a",
+"title": "Citroën 2CV",
+"artist": "Philippe Vieux-Jeanton",
+"license": "CC0",
+"url": "https://www.flickr.com/photos/11234074@N05/11085448856"
+},
+"citroen-c3": {
+"make": "Citroën",
+"model": "C3",
+"id": "234e3ac5-1815-4edb-9270-db793d76dca4",
+"title": "Dolce & Gabbana bling Citroën C3 Pluriel",
+"artist": "exfordy",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/32659528@N00/2277693115"
+},
+"delorean-dmc-12": {
+"make": "DeLorean",
+"model": "DMC-12",
+"id": "5acfa093-c350-4477-a894-90e45608a4ab",
+"title": "DeLorean DMC-12 (Cars & Coffee Of The Upstate)",
+"artist": "@CarShowShooter",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/77363333@N08/24587723260"
+},
+"renault-clio": {
+"make": "Renault",
+"model": "Clio",
+"id": "ae923797-dcf7-4df8-9ffd-0724692059be",
+"title": "1991 Renault Clio RL",
+"artist": "charles cars",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/92622665@N08/12620142134"
+},
+"renault-twingo": {
+"make": "Renault",
+"model": "Twingo",
+"id": "e2cea9cd-4a70-4fb8-859c-ffa4e4bfb49e",
+"title": "1998 Renault Twingo",
+"artist": "harry_nl",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/23363966@N02/13133885205"
+},
+"renault-zoe": {
+"make": "Renault",
+"model": "Zoe",
+"id": "9917c70b-be19-49c4-a667-49abae58c1c4",
+"title": "Renault Zoe",
+"artist": "Autoviva.com",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/60162857@N08/6147816868"
+},
+"peugeot-208": {
+"make": "Peugeot",
+"model": "208",
+"id": "78deb4b5-2e31-4b37-ad38-c9e7aea7ca97",
+"title": "Peugeot 208 GTi",
+"artist": "Eddy CJ",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/48564187@N02/20787307554"
+},
+"peugeot-3008": {
+"make": "Peugeot",
+"model": "3008",
+"id": "5597f9ef-66d7-46a5-b4d8-d4f4902b4e82",
+"title": "Peugeot 3008 HYbrid4: RAC Future Car Challenge",
+"artist": "Dominic's pics",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/64097751@N00/6319501479"
+},
+"peugeot-205": {
+"make": "Peugeot",
+"model": "205",
+"id": "d542210d-63b9-478b-8a03-e1b7d35960cf",
+"title": "Peugeot 205 F",
+"artist": "crash71100",
+"license": "CC0",
+"url": "https://www.flickr.com/photos/152930510@N02/52289122957"
+},
+"kia-ev6": {
+"make": "Kia",
+"model": "EV6",
+"id": "dcbf4d1d-318c-4e8f-8693-fc3d199179ca",
+"title": "Breukelen: Giant Kia EV6",
+"artist": "harry_nl",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/23363966@N02/51940702198"
+},
+"kia-picanto": {
+"make": "Kia",
+"model": "Picanto",
+"id": "9b983df9-4423-49fe-8662-962e46d42e32",
+"title": "2011 Kia Picanto (Europe)",
+"artist": "theKCB",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/57067135@N05/5489085877"
+},
+"hyundai-tucson": {
+"make": "Hyundai",
+"model": "Tucson",
+"id": "03c37acd-6265-44d9-8c61-8ecd9d9b387c",
+"title": "Hyundai Tucson",
+"artist": "MSVG",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/13907834@N00/4374586683"
+},
+"hyundai-ioniq-5": {
+"make": "Hyundai",
+"model": "Ioniq 5",
+"id": "72b0d333-673f-4fdf-8021-f4a337b6bf40",
+"title": "2021 Hyundai Ioniq 5 Project 45",
+"artist": "Rutger van der Maar",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/83468718@N06/51313729520"
+},
+"hyundai-i10": {
+"make": "Hyundai",
+"model": "i10",
+"id": "6aa1b1ef-5d78-4baa-a298-9deac90ce404",
+"title": "Hyundai i10 1.1 GLS 2012",
+"artist": "RL GNZLZ",
+"license": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/37691369@N08/14853324974"
+},
+"mazda-mx-5": {
+"make": "Mazda",
+"model": "MX-5",
+"id": "17567f46-94e9-4afb-901b-3fea936f1abc",
+"title": "1991 Mazda MX-5",
+"artist": "Rutger van der Maar",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/83468718@N06/52335226597"
+},
+"mazda-rx-7": {
+"make": "Mazda",
+"model": "RX-7",
+"id": "2019ac87-b444-4f34-86fe-286241c89828",
+"title": "1981 Mazda RX-7",
+"artist": "Rutger van der Maar",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/83468718@N06/52343091829"
+},
+"mazda-cx-5": {
+"make": "Mazda",
+"model": "CX-5",
+"id": "55046532-c3a6-4b63-847c-8a4546183b68",
+"title": "Mazda CX-5 - CIAS 2012",
+"artist": "MSVG",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/13907834@N00/6804754420"
+},
+"subaru-forester": {
+"make": "Subaru",
+"model": "Forester",
+"id": "4363dca7-a8b3-465c-86db-e0c331585ed1",
+"title": "2011 Subaru Forester - S Edition",
+"artist": "The National Roads and Motorists' Association",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/54731423@N04/5442761431"
+},
+"subaru-brz": {
+"make": "Subaru",
+"model": "BRZ",
+"id": "43fe93fe-4532-4049-a4e7-003659712cb3",
+"title": "Subaru BRZ 2013",
+"artist": "RL GNZLZ",
+"license": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/37691369@N08/9511154905"
+},
+"alfa-romeo-giulia": {
+"make": "Alfa Romeo",
+"model": "Giulia",
+"id": "b021f229-7a8b-4eed-8426-f8a29944dc4f",
+"title": "Alfa Romeo Giulia 1300",
+"artist": "photobeppus",
+"license": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/65517846@N03/11547059994"
+},
+"alfa-romeo-spider": {
+"make": "Alfa Romeo",
+"model": "Spider",
+"id": "a3be51ae-1da1-4948-85e4-ae6c5de241d6",
+"title": "ALFA Romeo spider port side...",
+"artist": "wbaiv",
+"license": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/9998127@N06/12125283913"
+},
+"maserati-mc20": {
+"make": "Maserati",
+"model": "MC20",
+"id": "bfbcbb87-3331-499a-87ad-43a00671bb22",
+"title": "Maserati MC20 at Goodwood Festival Of Speed 2021",
+"artist": "Hammerhead27",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/48926370@N04/51303310850"
+},
+"maserati-granturismo": {
+"make": "Maserati",
+"model": "GranTurismo",
+"id": "a4925c01-c765-4491-8fcb-5266d8603a3d",
+"title": "Maserati GranTurismo V8",
+"artist": "pyntofmyld",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/84012662@N00/3808992279"
+},
+"maserati-levante": {
+"make": "Maserati",
+"model": "Levante",
+"id": "f8f2d10d-2b28-465f-91b1-c03cff3f2171",
+"title": "New Maserati Levantes",
+"artist": "harry_nl",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/23363966@N02/39090309445"
+},
+"fso-polonez": {
+"make": "FSO",
+"model": "Polonez",
+"id": "65fc5e23-87f3-4783-926e-14f7b2d64e92",
+"title": "FSO Polonez",
+"artist": "Adrian Kot",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/94858012@N07/52553239813"
+},
+"fso-syrena": {
+"make": "FSO",
+"model": "Syrena",
+"id": "f06ec0f7-e474-40ef-9f57-a97182aad877",
+"title": "1957 FSO Syrena 100",
+"artist": "Adrian Kot",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/94858012@N07/52473292237"
+},
+"ferrari-f355": {
+"make": "Ferrari",
+"model": "F355",
+"id": "42c868f4-23ce-4f7b-a808-1eca68c0e382",
+"title": "1995 - 1999 Ferrari F355 GTS (02)",
+"artist": "Georg Sander",
+"license": "CC BY-NC 2.0",
+"url": "https://www.flickr.com/photos/7960563@N07/6701293387"
+},
+"ferrari-f50": {
+"make": "Ferrari",
+"model": "F50",
+"id": "81e2b0e1-6f0d-4d78-b8b8-39f07d19ff1b",
+"title": "Ferrari F50",
+"artist": "Philipp Lücke",
+"license": "CC BY-NC 2.0",
+"url": "https://www.flickr.com/photos/25489182@N04/4843266659"
+},
+"lamborghini-diablo": {
+"make": "Lamborghini",
+"model": "Diablo",
+"id": "a3db1783-644c-48a4-b568-af495881cab6",
+"title": "Lamborghini Diablo Roadster",
+"artist": "aldenjewell",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/31411679@N08/23657539194"
+},
+"porsche-boxster": {
+"make": "Porsche",
+"model": "Boxster",
+"id": "ffab6240-afdc-4be8-a7cf-5a582375b3df",
+"title": "PORSCHE BOXSTER",
+"artist": "LALO VAZQUEZ",
+"license": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/30993853@N06/6069488247"
+},
+"bmw-z3": {
+"make": "BMW",
+"model": "Z3",
+"id": "accd244c-6a6f-4897-9f67-149e99607765",
+"title": "BMW Z3 M Coupé",
+"artist": "nakhon100",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/8058098@N07/3492592762"
+},
+"mercedes-benz-slk": {
+"make": "Mercedes-Benz",
+"model": "SLK",
+"id": "920d0358-e13e-425a-9faa-bf32fb4071ef",
+"title": "Mercedes SLK 300 Dragon",
+"artist": "Scott 97006",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/29487672@N07/14743279145"
+},
+"nissan-skyline-gt-r": {
+"make": "Nissan",
+"model": "Skyline GT-R",
+"id": "668ae096-4d14-4e82-a5eb-b96229ac1611",
+"title": "1995 Nissan Skyline GT-R",
+"artist": "vetaturfumare - thanks for 4 MILLION views!!!",
+"license": "CC BY-NC 2.0",
+"url": "https://www.flickr.com/photos/10047629@N04/30457715287"
+},
+"honda-s2000": {
+"make": "Honda",
+"model": "S2000",
+"id": "9038a8ba-d942-43e6-9237-5fb734469117",
+"title": "Honda S2000 (Cars & Coffee Asheville, North Carolina)",
+"artist": "@CarShowShooter",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/77363333@N08/28267770112"
+},
+"ford-escort": {
+"make": "Ford",
+"model": "Escort",
+"id": "ab64032b-d4ea-4de5-aac8-065802d3c750",
+"title": "Ford Escorts Mk1",
+"artist": "friskierisky",
+"license": "CC BY-NC 2.0",
+"url": "https://www.flickr.com/photos/21031300@N02/4289756070"
+},
+"ford-ka": {
+"make": "Ford",
+"model": "Ka",
+"id": "19326eaa-2d55-4647-b627-bca8f1342482",
+"title": "2009 Ford Ka",
+"artist": "harry_nl",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/23363966@N02/3163975801"
+},
+"ford-mondeo": {
+"make": "Ford",
+"model": "Mondeo",
+"id": "453d8260-5918-4dea-bc65-35e1a929b7c2",
+"title": "Ford Mondeo ST220",
+"artist": "anderoo",
+"license": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/51609867@N00/5577774876"
+},
+"peugeot-306": {
+"make": "Peugeot",
+"model": "306",
+"id": "39f69212-5ef5-4145-87cc-61dc4bb1c635",
+"title": "1994 Peugeot 306 1.6",
+"artist": "Adrian Kot",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/94858012@N07/52506015469"
+},
+"renault-espace": {
+"make": "Renault",
+"model": "Espace",
+"id": "26de484b-01af-4753-8af3-f16d32e95c5f",
+"title": "Renault Espace",
+"artist": "crash71100",
+"license": "CC0",
+"url": "https://www.flickr.com/photos/152930510@N02/43784521370"
+},
+"renault-megane": {
+"make": "Renault",
+"model": "Mégane",
+"id": "9d2e4103-7502-4698-98ed-9ecb36db41cc",
+"title": "Renault Mégane RS R26R",
+"artist": "Franck Schneider",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/44463797@N07/6806107800"
+},
+"fiat-punto": {
+"make": "Fiat",
+"model": "Punto",
+"id": "9adb8729-1e8d-4a35-bee3-e4440d4f074f",
+"title": "Fiat Punto",
+"artist": "chuckoutrearseats",
+"license": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/48625620@N00/328545315"
+},
+"fiat-multipla": {
+"make": "Fiat",
+"model": "Multipla",
+"id": "997af5dc-c4c5-43c0-9796-818ca2c82aba",
+"title": "Abandoned Fiat Multipla",
+"artist": "Closed 24/7",
+"license": "CC BY-NC 2.0",
+"url": "https://www.flickr.com/photos/35700701@N04/8131669511"
+},
+"volvo-850": {
+"make": "Volvo",
+"model": "850",
+"id": "cbd5b8a2-660f-4a0e-b51f-2ede8a3dfb13",
+"title": "Volvo 850 T5",
+"artist": "masolino",
+"license": "CC BY-NC 2.0",
+"url": "https://www.flickr.com/photos/69119358@N00/41700890"
+},
+"land-rover-freelander": {
+"make": "Land Rover",
+"model": "Freelander",
+"id": "75e7098e-dc44-4bbf-b9d9-2dc62f517f1c",
+"title": "2012 Land Rover Freelander",
+"artist": "harry_nl",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/23363966@N02/16216462113"
+},
+"mitsubishi-lancer-evolution": {
+"make": "Mitsubishi",
+"model": "Lancer Evolution",
+"id": "bb833a1c-0fd8-47e1-9262-9c41f0f67c1f",
+"title": "Mitsubishi Lancer Evolution",
+"artist": "dave_7",
+"license": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/21612624@N00/6838488887"
+},
+"mitsubishi-pajero": {
+"make": "Mitsubishi",
+"model": "Pajero",
+"id": "a904b5ed-8fc0-4532-8b46-cc12a8550634",
+"title": "Mitsubishi Pajero Pinn",
+"artist": "crash71100",
+"license": "CC0",
+"url": "https://www.flickr.com/photos/152930510@N02/52324858261"
+},
+"mitsubishi-3000gt": {
+"make": "Mitsubishi",
+"model": "3000GT",
+"id": "477d0be2-09a5-4bf4-a7ae-c0ff33391371",
+"title": "MITSUBISHI 3000GT",
+"artist": "CARLOS62",
+"license": "CC BY-NC 2.0",
+"url": "https://www.flickr.com/photos/82887550@N00/2092394450"
+},
+"vauxhall-corsa": {
+"make": "Vauxhall",
+"model": "Corsa",
+"id": "0d2a38f4-806b-4cc7-a8e4-379a7d35d736",
+"title": "My new car- 2014 Vauxhall Corsa 1.2 Excite",
+"artist": "charles cars",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/92622665@N08/14970419439"
+},
+"vauxhall-astra": {
+"make": "Vauxhall",
+"model": "Astra",
+"id": "0e7f2122-588d-4499-8409-1859c6b3433f",
+"title": "1989 Vauxhall Astra 1.2 S Merit",
+"artist": "charles cars",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/92622665@N08/11893728374"
+},
+"vauxhall-calibra": {
+"make": "Vauxhall",
+"model": "Calibra",
+"id": "91dfcdf0-a4a7-44d4-8251-49527d2e8654",
+"title": "2004 - VAUXHALL CALIBRA",
+"artist": "CARLOS62",
+"license": "CC BY-NC 2.0",
+"url": "https://www.flickr.com/photos/82887550@N00/1805223317"
+},
+"saab-900": {
+"make": "Saab",
+"model": "900",
+"id": "6ae9f04c-d4a0-4b52-9a3c-012feab3be0b",
+"title": "SAAB 900 Turbo with Luxury Package",
+"artist": "Hugo-90",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/32109282@N00/15698654172"
+},
+"saab-9-3": {
+"make": "Saab",
+"model": "9-3",
+"id": "67d28179-c12b-45b0-ada3-31dc5a63b971",
+"title": "SAAB 9-3 Coupé Viggen",
+"artist": "liftarn",
+"license": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/8543480@N06/1433085807"
+},
+"saab-9-5": {
+"make": "Saab",
+"model": "9-5",
+"id": "4cce7fc2-c2ab-4ecb-922f-4b3e13f3ed13",
+"title": "2011 Saab 9-5",
+"artist": "harry_nl",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/23363966@N02/52437931165"
+},
+"tvr-griffith": {
+"make": "TVR",
+"model": "Griffith",
+"id": "a6e3d0df-e8f1-423d-9a16-2ac4877b147e",
+"title": "John Spiers - 1965 TVR Griffith 200 at the 2015 Silverstone Classic (Photo 1)",
+"artist": "Dave Adams Automotive Images",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/8521944@N05/20985054656"
+},
+"tvr-chimaera": {
+"make": "TVR",
+"model": "Chimaera",
+"id": "36ca53a1-d2fd-4398-9fcf-3b5eefe9aa1f",
+"title": "1999 TVR Chimaera",
+"artist": "aldenjewell",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/31411679@N08/32506855572"
+},
+"tvr-cerbera": {
+"make": "TVR",
+"model": "Cerbera",
+"id": "c5bff50b-2677-4a91-90b1-7b7d80ec6e70",
+"title": "2001 TVR Cerbera 4.5",
+"artist": "aldenjewell",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/31411679@N08/32506859372"
+},
+"rover-75": {
+"make": "Rover",
+"model": "75",
+"id": "9f092d1b-25c5-44ac-aba4-7de4793049c8",
+"title": "2005 Rover 75",
+"artist": "Spanish Coches",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/39302751@N06/3843341944"
+},
+"rover-200": {
+"make": "Rover",
+"model": "200",
+"id": "cc1e24c1-95d7-484b-9b51-ead8ae31c5de",
+"title": "1989 Rover 200 Vanden Plas",
+"artist": "Rob_sg",
+"license": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/32601019@N02/5685935258"
+},
+"subaru-impreza-wrx": {
+"make": "Subaru",
+"model": "Impreza WRX",
+"id": "6d7b4521-f30e-45f0-be8b-30a494dc4f3c",
+"title": "Dyno-Comp Subaru Impreza WRX STI",
+"artist": "Charles Siritho",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/30364906@N08/7767913580"
+},
+"ford-gt": {
+"make": "Ford",
+"model": "GT",
+"id": "ef07329e-4126-4268-85e7-059ae6e07db6",
+"title": "Drive Cancer Out Ford GT",
+"artist": "The Pug Father",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/76929828@N00/945883507"
+},
+"audi-r8": {
+"make": "Audi",
+"model": "R8",
+"id": "6626bae3-de88-4d22-8c2e-31436afcf9c0",
+"title": "Audi R8",
+"artist": "leunix",
+"license": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/65883307@N00/2188796759"
+},
+"audi-q7": {
+"make": "Audi",
+"model": "Q7",
+"id": "35c4d070-7e9a-49bf-954a-09d823034bbc",
+"title": "Volvo XC90 and Audi Q7",
+"artist": "thomasrdotorg",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/28135215@N00/875544732"
+},
+"mini-countryman": {
+"make": "Mini",
+"model": "Countryman",
+"id": "35513b92-0063-41af-be25-22339b24862a",
+"title": "Mini Countryman all4 Emergency",
+"artist": "Kecko",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/70981241@N00/16540026829"
+},
+"tesla-model-s": {
+"make": "Tesla",
+"model": "Model S",
+"id": "d2aabe73-207a-4c02-86f2-8a9da2357a6d",
+"title": "2014 Tesla Model S",
+"artist": "harry_nl",
+"license": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/23363966@N02/13931046016"
+},
+"citroen-ds": {
+"make": "Citroën",
+"model": "DS",
+"id": "b6843ad7-4053-44b0-adcf-ea172e902840",
+"title": "1955 Citroën DS Pick Up with Cobra",
+"artist": "Georg Sander",
+"license": "CC BY-NC 2.0",
+"url": "https://www.flickr.com/photos/7960563@N07/7386927356"
+},
+"kia-sportage": {
+"make": "Kia",
+"model": "Sportage",
+"id": "bd17b5f9-628f-4991-9931-c3be4a29d70d",
+"title": "2001 Kia Sportage 4WD two-door soft-top",
+"artist": "Spanish Coches",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/39302751@N06/5819375058"
+},
+"alfa-romeo-stelvio": {
+"make": "Alfa Romeo",
+"model": "Stelvio",
+"id": "535447c6-c391-4396-bcf4-d782ac5761f6",
+"title": "2017 Alfa Romeo Stelvio",
+"artist": "harry_nl",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/23363966@N02/35021528070"
+},
+"jaguar-xk8": {
+"make": "Jaguar",
+"model": "XK8",
+"id": "f8c26fbc-4ef8-4af3-93c4-80f98bf74a99",
+"title": "1998 Jaguar XK8",
+"artist": "harry_nl",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/23363966@N02/33323522580"
+},
+"peugeot-206": {
+"make": "Peugeot",
+"model": "206",
+"id": "15912d14-2b62-49c8-96ab-b7cf253012c2",
+"title": "Peugeot 206",
+"artist": "Topo Log",
+"license": "CC BY-NC 2.0",
+"url": "https://www.flickr.com/photos/36631961@N00/452648453"
+},
+"bmw-x5": {
+"make": "BMW",
+"model": "X5",
+"id": "32cade4c-6f13-4e67-9620-d28f8e35cd93",
+"title": "2010 BMW X5",
+"artist": "pkhamre",
+"license": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/35112337@N05/6264695622"
+},
+"mercedes-benz-a-class": {
+"make": "Mercedes-Benz",
+"model": "A-Class",
+"id": "44488c31-1084-46e2-b44b-c7e5b256c5ef",
+"title": "Mercedes-Benz A-Class",
+"artist": "Twang Photography",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/17295541@N02/10855732933"
+},
+"toyota-corolla": {
+"make": "Toyota",
+"model": "Corolla",
+"id": "38d4d7f2-2b5e-4116-977d-8a947f4e75a8",
+"title": "1987 Toyota Corolla",
+"artist": "dave_7",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/21612624@N00/6217227113"
+},
+"toyota-prius": {
+"make": "Toyota",
+"model": "Prius",
+"id": "e60fb379-59d8-44ba-901b-b2b9055dfde1",
+"title": "2019 Toyota Prius PHV",
+"artist": "harry_nl",
+"license": "CC BY-NC-SA 2.0",
+"url": "https://www.flickr.com/photos/23363966@N02/52499723677"
+},
+"toyota-land-cruiser": {
+"make": "Toyota",
+"model": "Land Cruiser",
+"id": "851e180d-46ac-4a68-8cd5-2778dac8f8d1",
+"title": "Toyota Land Cruiser",
+"artist": "Rutger van der Maar",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/83468718@N06/52592234509"
+},
+"toyota-supra": {
+"make": "Toyota",
+"model": "Supra",
+"id": "47ea2d38-1c4e-4a85-a0c1-12fd01a8e992",
+"title": "Toyota Supra",
+"artist": "dave_7",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/21612624@N00/11427849585"
+},
+"toyota-celica": {
+"make": "Toyota",
+"model": "Celica",
+"id": "65e4e551-3ed4-4168-bb4e-5f8fbd00eb51",
+"title": "Toyota Celica VVTi front-passenger side",
+"artist": "memoreks",
+"license": "CC BY-SA 2.0",
+"url": "https://www.flickr.com/photos/43241869@N00/202104346"
+},
+"toyota-mr2": {
+"make": "Toyota",
+"model": "MR2",
+"id": "a6a2f905-310f-4f57-877a-3cad8c7fdfac",
+"title": "Toyota MR2",
+"artist": "dave_7",
+"license": "CC BY 2.0",
+"url": "https://www.flickr.com/photos/21612624@N00/13801439005"
+}
+}

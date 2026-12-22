@@ -25,7 +25,7 @@ const CAR_LEVELS = [null,
 ];
 const MAX_CARS = CAR_LEVELS.length - 1;
 /* Switched on once the car photos are in the app. */
-const CARS_ON = false;
+const CARS_ON = true;
 const carLvName = (lv) => L(CAR_LEVELS[lv].en, CAR_LEVELS[lv].pl);
 let CARS = null;
 async function loadCars() {
