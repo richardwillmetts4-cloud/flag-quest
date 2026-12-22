@@ -11,10 +11,11 @@ const CAR_MAKES = {
   'Rolls-Royce': [2, 'lux', 'gb'], 'Bentley': [2, 'lux', 'gb'], 'Jaguar': [2, 'lux', 'gb'], 'Volvo': [2, 'every', 'se'], 'Škoda': [2, 'every', 'cz'],
   'Chevrolet': [2, 'us', 'us'], 'Dodge': [2, 'us', 'us'], 'Citroën': [2, 'small', 'fr'], 'Renault': [2, 'small', 'fr'], 'Peugeot': [2, 'small', 'fr'],
   'Koenigsegg': [3, 'super', 'se'], 'Pagani': [3, 'super', 'it'], 'Lotus': [3, 'super', 'gb'], 'DeLorean': [3, 'us', 'us'], 'Kia': [3, 'every', 'kr'],
-  'Hyundai': [3, 'every', 'kr'], 'Mazda': [3, 'every', 'jp'], 'Subaru': [3, 'every', 'jp'], 'Alfa Romeo': [3, 'lux', 'it'], 'Maserati': [3, 'super', 'it'], 'FSO': [3, 'small', 'pl']
+  'Hyundai': [3, 'every', 'kr'], 'Mazda': [3, 'every', 'jp'], 'Subaru': [3, 'every', 'jp'], 'Alfa Romeo': [3, 'lux', 'it'], 'Maserati': [3, 'super', 'it'], 'FSO': [3, 'small', 'pl'],
+  'Mitsubishi': [2, 'every', 'jp'], 'Vauxhall': [2, 'every', 'gb'], 'Saab': [3, 'every', 'se'], 'TVR': [3, 'super', 'gb'], 'Rover': [3, 'every', 'gb']
 };
 const CAR_COUNTRY = { it: ['Italy', 'z Włoch'], de: ['Germany', 'z Niemiec'], gb: ['Britain', 'z Wielkiej Brytanii'], us: ['the USA', 'z USA'], fr: ['France', 'z Francji'], jp: ['Japan', 'z Japonii'], se: ['Sweden', 'ze Szwecji'], cz: ['Czechia', 'z Czech'], kr: ['South Korea', 'z Korei Południowej'], pl: ['Poland', 'z Polski'] };
-const CAR_ALIASES = { volkswagen: ['vw'], mercedesbenz: ['mercedes', 'merc', 'benz'], rollsroyce: ['rolls', 'rollsroyce'], landrover: ['landrover', 'rangerover'], astonmartin: ['aston'], chevrolet: ['chevy'], alfaromeo: ['alfa'], fso: ['polonez', 'syrena'] };
+const CAR_ALIASES = { volkswagen: ['vw'], mercedesbenz: ['mercedes', 'merc', 'benz'], rollsroyce: ['rolls', 'rollsroyce'], landrover: ['landrover', 'rangerover'], astonmartin: ['aston'], chevrolet: ['chevy'], alfaromeo: ['alfa'], fso: ['polonez', 'syrena'], vauxhall: ['opel'] };
 const CAR_LEVELS = [null,
   { en: 'Famous makes', pl: 'Słynne marki', tiers: 1, opts: 4, same: 0, mopts: 3 },
   { en: 'More makes', pl: 'Więcej marek', tiers: 2, opts: 4, same: 0.5, mopts: 3 },
